@@ -12,5 +12,7 @@ targetPattern = 5
 cost = 7
 statEffect = 7
 statMod = -1
+pDefenseMod = -1
+mDefenseMod = -1
 modChance = 0.5
 metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

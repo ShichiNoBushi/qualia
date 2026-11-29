@@ -9,5 +9,6 @@ name = "False Gold"
 cost = 2
 statEffect = 2
 statMod = -1
+mAttackMod = -1
 modChance = 0.9
 metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

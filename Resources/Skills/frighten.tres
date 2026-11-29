@@ -11,5 +11,6 @@ cost = 2
 speedFactor = 1.25
 statEffect = 1
 statMod = -1
+pAttackMod = -1
 modChance = 1.0
 metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

@@ -22,6 +22,11 @@ public partial class RSpellData : Resource
 	
 	[Export] public StatEffect statEffect {get; set;} = StatEffect.None;
 	[Export] public int statMod {get; set;} = 0;
+	[Export] public int pAttackMod {get; set;} = 0;
+	[Export] public int mAttackMod {get; set;} = 0;
+	[Export] public int pDefenseMod {get; set;} = 0;
+	[Export] public int mDefenseMod {get; set;} = 0;
+	[Export] public int speedMod {get; set;} = 0;
 	[Export] public float modChance {get; set;} = 0f;
 	
 	public string FormatDescription()
@@ -78,12 +83,51 @@ public partial class RSpellData : Resource
 			lines.Add($"Target Defense: {defenseFactorOnTarget:0.0}");
 		}
 		
-		if (statEffect != StatEffect.None)
+		/*if (statEffect != StatEffect.None)
 		{
 			System.Collections.Generic.List<string> sublines = new();
 			
 			sublines.Add($"Stat bonuses to {StatLabel()}");
 			sublines.Add($"Bonus factor: {statMod}");
+			
+			lines.Add(string.Join("\n", sublines));
+		}*/
+		
+		if (HasStatMods())
+		{
+			System.Collections.Generic.List<string> sublines = new();
+			
+			if (pAttackMod != 0)
+			{
+				string plus = pAttackMod > 0 ? "+" : "";
+				sublines.Add($"P. Attack:  {plus}{pAttackMod}");
+			}
+			
+			if (mAttackMod != 0)
+			{
+				string plus =mAttackMod > 0 ? "+" : "";
+				sublines.Add($"M. Attack:  {plus}{mAttackMod}");
+			}
+			
+			if (pDefenseMod != 0)
+			{
+				string plus = pDefenseMod > 0 ? "+" : "";
+				sublines.Add($"P. Defense: {plus}{pDefenseMod}");
+			}
+			
+			if (mDefenseMod != 0)
+			{
+				string plus = mDefenseMod > 0 ? "+" : "";
+				sublines.Add($"M. Defense: {plus}{mDefenseMod}");
+			}
+			
+			if (speedMod != 0)
+			{
+				string plus = speedMod > 0 ? "+" : "";
+				sublines.Add($"Speed:      {plus}{speedMod}");
+			}
+			
+			sublines.Add($"Chance: {modChance * 100:0}%");
 			
 			lines.Add(string.Join("\n", sublines));
 		}
@@ -95,6 +139,8 @@ public partial class RSpellData : Resource
 		
 		return string.Join("\n\n", lines);
 	}
+	
+	public bool HasStatMods() => pAttackMod != 0 || mAttackMod != 0 || pDefenseMod != 0 || mDefenseMod != 0 || speedMod != 0;
 	
 	string TargetLabel() => spellPattern switch
 	{

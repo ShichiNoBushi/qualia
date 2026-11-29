@@ -11,5 +11,6 @@ type = ExtResource("2_ith2k")
 cost = 3
 statEffect = 2
 statMod = -1
+mAttackMod = -1
 modChance = 0.7
 metadata/_custom_type_script = "uid://b6eq1t25pw5wq"
