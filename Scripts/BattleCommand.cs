@@ -428,8 +428,6 @@ public partial class SkillCommand : BattleCommand
 	public bool isMagicAttack {get; set;} = false;
 	public bool isMagicTarget {get; set;} = false;
 	
-	public StatEffect statEffect {get; set;} = StatEffect.None;
-	public int statMod {get; set;} = 0;
 	public int pAttackMod {get; set;} = 0;
 	public int mAttackMod {get; set;} = 0;
 	public int pDefenseMod {get; set;} = 0;
@@ -479,10 +477,9 @@ public partial class SkillCommand : BattleCommand
 				DefendTarget(srcFam, defenseSelf, battle);
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
-				ModifyTarget(srcFam, statEffect, statMod, modChance, battle);
+				ModifyTarget(srcFam, modChance, battle);
 			}
 		}
 		else if (SingleTarget())
@@ -507,10 +504,9 @@ public partial class SkillCommand : BattleCommand
 				DefendTarget(target, defenseTarget, battle);
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
-				ModifyTarget(target, statEffect, statMod, modChance, battle);
+				ModifyTarget(target, modChance, battle);
 			}
 		}
 		else if (MultiTarget())
@@ -571,12 +567,11 @@ public partial class SkillCommand : BattleCommand
 				}
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
 				foreach (var t in targets)
 				{
-					ModifyTarget(t, statEffect, statMod, modChance, battle);
+					ModifyTarget(t, modChance, battle);
 				}
 			}
 		}
@@ -1360,7 +1355,7 @@ public partial class SkillCommand : BattleCommand
 		}
 	}
 	
-	public void ModifyTarget(object target, StatEffect effect, int bonus, float chance, BattleManager battle)
+	public void ModifyTarget(object target, float chance, BattleManager battle)
 	{
 		if (target is not FamiliarActor fam)
 		{
@@ -1374,7 +1369,6 @@ public partial class SkillCommand : BattleCommand
 		
 		string enemyPrefix = fam.side == battle.enemySide ? "Enemy " : "";
 		string name = string.IsNullOrEmpty(fam.name) ? "(no name)" : fam.name;
-		//string dir = bonus > 0 ? "raised" : "lowered";
 		
 		if (chance < 1f && GD.Randf() > chance)
 		{
@@ -1382,7 +1376,6 @@ public partial class SkillCommand : BattleCommand
 			return;
 		}
 		
-		//if (effect == StatEffect.PAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pAttackMod != 0) 
 		{
 			int original = fam.pAttackBonus;
@@ -1399,7 +1392,6 @@ public partial class SkillCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mAttackMod != 0)
 		{
 			int original = fam.mAttackBonus;
@@ -1416,7 +1408,6 @@ public partial class SkillCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.PDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pDefenseMod != 0)
 		{
 			int original = fam.pDefenseBonus;
@@ -1433,7 +1424,6 @@ public partial class SkillCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mDefenseMod != 0)
 		{
 			int original = fam.mDefenseBonus;
@@ -1450,7 +1440,6 @@ public partial class SkillCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.Speed || effect == StatEffect.AllStats)
 		if (speedMod != 0)
 		{
 			int original = fam.speedBonus;
@@ -1540,8 +1529,6 @@ public partial class SkillCommand : BattleCommand
 		defenseSelf = skill.defenseFactorOnUser;
 		defenseTarget = skill.defenseFactorOnTarget;
 		
-		statEffect = skill.statEffect;
-		statMod = skill.statMod;
 		pAttackMod = skill.pAttackMod;
 		mAttackMod = skill.mAttackMod;
 		pDefenseMod = skill.pDefenseMod;
@@ -1586,8 +1573,6 @@ public partial class SpellCommand : BattleCommand
 	
 	public bool isMagicTarget {get; set;} = false;
 	
-	public StatEffect statEffect {get; set;} = StatEffect.None;
-	public int statMod {get; set;} = 0;
 	public int pAttackMod {get; set;} = 0;
 	public int mAttackMod {get; set;} = 0;
 	public int pDefenseMod {get; set;} = 0;
@@ -1642,10 +1627,9 @@ public partial class SpellCommand : BattleCommand
 				DefendTarget(target, defenseTarget, battle);
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
-				ModifyTarget(target, statEffect, statMod, modChance, battle);
+				ModifyTarget(target, modChance, battle);
 			}
 		}
 		else if (MultiTarget())
@@ -1699,12 +1683,11 @@ public partial class SpellCommand : BattleCommand
 				}
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
 				foreach (var t in targets)
 				{
-					ModifyTarget(t, statEffect, statMod, modChance, battle);
+					ModifyTarget(t, modChance, battle);
 				}
 			}
 		}
@@ -2443,7 +2426,7 @@ public partial class SpellCommand : BattleCommand
 		}
 	}
 	
-	public void ModifyTarget(object target, StatEffect effect, int bonus, float chance, BattleManager battle)
+	public void ModifyTarget(object target, float chance, BattleManager battle)
 	{
 		if (target is not FamiliarActor fam)
 		{
@@ -2457,7 +2440,6 @@ public partial class SpellCommand : BattleCommand
 		
 		string enemyPrefix = fam.side == battle.enemySide ? "Enemy " : "";
 		string name = string.IsNullOrEmpty(fam.name) ? "(no name)" : fam.name;
-		//string dir = bonus > 0 ? "raised" : "lowered";
 		
 		if (chance < 1f && GD.Randf() > chance)
 		{
@@ -2465,7 +2447,6 @@ public partial class SpellCommand : BattleCommand
 			return;
 		}
 		
-		//if (effect == StatEffect.PAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pAttackMod != 0)
 		{
 			int original = fam.pAttackBonus;
@@ -2482,7 +2463,6 @@ public partial class SpellCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mAttackMod != 0)
 		{
 			int original = fam.mAttackBonus;
@@ -2499,7 +2479,6 @@ public partial class SpellCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.PDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pDefenseMod != 0)
 		{
 			int original = fam.pDefenseBonus;
@@ -2516,7 +2495,6 @@ public partial class SpellCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mDefenseMod != 0)
 		{
 			int original = fam.mDefenseBonus;
@@ -2533,7 +2511,6 @@ public partial class SpellCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.Speed || effect == StatEffect.AllStats)
 		if (speedMod != 0)
 		{
 			int original = fam.speedBonus;
@@ -2600,8 +2577,6 @@ public partial class SpellCommand : BattleCommand
 		
 		defenseTarget = spell.defenseFactorOnTarget;
 		
-		statEffect = spl.statEffect;
-		statMod = spl.statMod;
 		pAttackMod = spl.pAttackMod;
 		mAttackMod = spl.mAttackMod;
 		pDefenseMod = spl.pDefenseMod;
@@ -2644,8 +2619,6 @@ public partial class ItemCommand : BattleCommand
 	
 	public bool isMagicTarget {get; set;} = false;
 	
-	public StatEffect statEffect {get; set;} = StatEffect.None;
-	public int statMod {get; set;} = 0;
 	public int pAttackMod {get; set;} = 0;
 	public int mAttackMod {get; set;} = 0;
 	public int pDefenseMod {get; set;} = 0;
@@ -2698,10 +2671,9 @@ public partial class ItemCommand : BattleCommand
 				DefendTarget(target, defenseTarget, battle);
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
-				ModifyTarget(target, statEffect, statMod, modChance, battle);
+				ModifyTarget(target, modChance, battle);
 			}
 		}
 		else if (MultiTarget())
@@ -2766,12 +2738,11 @@ public partial class ItemCommand : BattleCommand
 				}
 			}
 			
-			//if (statEffect != StatEffect.None && statMod != 0 && modChance > 0f)
 			if (HasStatMods() && modChance > 0f)
 			{
 				foreach (var t in targets)
 				{
-					ModifyTarget(t, statEffect, statMod, modChance, battle);
+					ModifyTarget(t, modChance, battle);
 				}
 			}
 		}
@@ -3204,7 +3175,7 @@ public partial class ItemCommand : BattleCommand
 		}
 	}
 	
-	public void ModifyTarget(object target, StatEffect effect, int bonus, float chance, BattleManager battle)
+	public void ModifyTarget(object target, float chance, BattleManager battle)
 	{
 		if (target is not FamiliarActor fam)
 		{
@@ -3218,7 +3189,6 @@ public partial class ItemCommand : BattleCommand
 		
 		string enemyPrefix = fam.side == battle.enemySide ? "Enemy " : "";
 		string name = string.IsNullOrEmpty(fam.name) ? "(no name)" : fam.name;
-		//string dir = bonus > 0 ? "raised" : "lowered";
 		
 		if (chance < 1f && GD.Randf() > chance)
 		{
@@ -3226,7 +3196,6 @@ public partial class ItemCommand : BattleCommand
 			return;
 		}
 		
-		//if (effect == StatEffect.PAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pAttackMod != 0)
 		{
 			int original = fam.pAttackBonus;
@@ -3243,7 +3212,6 @@ public partial class ItemCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MAttack || effect == StatEffect.AllAttack || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mAttackMod != 0)
 		{
 			int original = fam.mAttackBonus;
@@ -3260,7 +3228,6 @@ public partial class ItemCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.PDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllPhysical || effect == StatEffect.AllStats)
 		if (pDefenseMod != 0)
 		{
 			int original = fam.pDefenseBonus;
@@ -3277,7 +3244,6 @@ public partial class ItemCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.MDefense || effect == StatEffect.AllDefense || effect == StatEffect.AllMagical || effect == StatEffect.AllStats)
 		if (mDefenseMod != 0)
 		{
 			int original = fam.mDefenseBonus;
@@ -3294,7 +3260,6 @@ public partial class ItemCommand : BattleCommand
 			}
 		}
 		
-		//if (effect == StatEffect.Speed || effect == StatEffect.AllStats)
 		if (speedMod != 0)
 		{
 			int original = fam.speedBonus;
@@ -3362,8 +3327,6 @@ public partial class ItemCommand : BattleCommand
 		
 		defenseTarget = item.defenseFactorOnTarget;
 		
-		statEffect = it.statEffect;
-		statMod = it.statMod;
 		pAttackMod = it.pAttackMod;
 		mAttackMod = it.mAttackMod;
 		pDefenseMod = it.pDefenseMod;

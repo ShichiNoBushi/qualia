@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://be0yug4likqni"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_4ieda"]
+[ext_resource type="Resource" uid="uid://8eyicnkeabau" path="res://Resources/TypeData/sound.tres" id="2_mi0dm"]
+
+[resource]
+script = ExtResource("1_4ieda")
+id = "mourning_wail"
+name = "Mourning Wail"
+type = ExtResource("2_mi0dm")
+targetPattern = 5
+cost = 6
+isMagicalAttack = true
+isMagicalDefense = true
+power = 7
+drain = 0.25
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

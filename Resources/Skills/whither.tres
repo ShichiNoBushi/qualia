@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://k7txce5yly5d"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_nbj2r"]
+[ext_resource type="Resource" uid="uid://dkunwqmny4hfi" path="res://Resources/TypeData/death.tres" id="2_mytm5"]
+
+[resource]
+script = ExtResource("1_nbj2r")
+id = "whither"
+name = "Whither"
+type = ExtResource("2_mytm5")
+cost = 4
+pAttackMod = -1
+mAttackMod = -1
+modChance = 0.8
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

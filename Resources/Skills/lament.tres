@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://bfwwkjtoqlqja"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_bo5wc"]
+[ext_resource type="Resource" uid="uid://8eyicnkeabau" path="res://Resources/TypeData/sound.tres" id="2_2eh42"]
+
+[resource]
+script = ExtResource("1_bo5wc")
+id = "lament"
+name = "Lament"
+type = ExtResource("2_2eh42")
+targetPattern = 6
+cost = 5
+power = 11
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://6mjhnp4piham"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_vk8pl"]
+[ext_resource type="Resource" uid="uid://dkunwqmny4hfi" path="res://Resources/TypeData/death.tres" id="2_uok0r"]
+
+[resource]
+script = ExtResource("1_vk8pl")
+id = "death_knell"
+name = "Death Knell"
+type = ExtResource("2_uok0r")
+cost = 10
+speedFactor = 0.3
+power = 20
+overwhelming = true
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RForgeRecipe" format=3 uid="uid://dvia1cdfqqbp7"]
+
+[ext_resource type="Script" uid="uid://bl50jm24c2jcp" path="res://Scripts/RForgeRecipe.cs" id="1_no7gx"]
+
+[resource]
+script = ExtResource("1_no7gx")
+id = "banshee_cr"
+resultId = "banshee"
+makesPrism = false
+ingredients = Dictionary[String, int]({
+"death": 2,
+"sound": 2
+})
+cost = 20
+metadata/_custom_type_script = "uid://bl50jm24c2jcp"

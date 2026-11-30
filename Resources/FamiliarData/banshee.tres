@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_183po"]
 [ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_2yh1b"]
 [ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_nets3"]
+[ext_resource type="Resource" uid="uid://b0vhfwh4bjo7p" path="res://Resources/Skills/keen.tres" id="3_o5mf5"]
 [ext_resource type="Resource" uid="uid://5hnkuw8h81ak" path="res://Resources/Skills/shriek.tres" id="3_s6peu"]
+[ext_resource type="Resource" uid="uid://l26mc3dhu8c3" path="res://Resources/Skills/grave_touch.tres" id="4_md63h"]
 [ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_s6peu"]
+[ext_resource type="Resource" uid="uid://bqwtwmp2vk8o8" path="res://Resources/Skills/dirge.tres" id="5_hydan"]
+[ext_resource type="Resource" uid="uid://be0yug4likqni" path="res://Resources/Skills/mourning_wail.tres" id="6_ndtul"]
 [ext_resource type="Resource" uid="uid://dkunwqmny4hfi" path="res://Resources/TypeData/death.tres" id="6_oaaqn"]
+[ext_resource type="Resource" uid="uid://k7txce5yly5d" path="res://Resources/Skills/whither.tres" id="7_7hpi2"]
 [ext_resource type="Resource" uid="uid://8eyicnkeabau" path="res://Resources/TypeData/sound.tres" id="7_30q73"]
+[ext_resource type="Resource" uid="uid://yqugs0p21u8o" path="res://Resources/Skills/foretold.tres" id="8_dxlgc"]
+[ext_resource type="Resource" uid="uid://355306yaeck4" path="res://Resources/Skills/frighten.tres" id="10_1l7ig"]
+[ext_resource type="Resource" uid="uid://bfwwkjtoqlqja" path="res://Resources/Skills/lament.tres" id="11_31y1j"]
+[ext_resource type="Resource" uid="uid://6mjhnp4piham" path="res://Resources/Skills/death_knell.tres" id="12_ju3og"]
+[ext_resource type="Resource" uid="uid://beuudfhl7hcnt" path="res://Resources/Skills/spectral_veil.tres" id="13_nlkgl"]
 
 [sub_resource type="Resource" id="Resource_30q73"]
 script = ExtResource("1_183po")
@@ -33,19 +43,31 @@ metadata/_custom_type_script = "uid://chsfsb1luf0id"
 script = ExtResource("3_nets3")
 id = "banshee"
 name = "Banshee"
-description = "A wailing spirit whose mourful voice brings dispair to all who hear it."
+description = "A wailing spirit whose mournful voice brings dispair to all who hear it."
 baseEnergy = 12
 baseMAttack = 6
 baseMDefense = 5
 baseSpeed = 5
-levelEnergy = 1.2
+levelEnergy = 1.25
 levelMAttack = 1.0
 levelMDefense = 0.75
 levelSpeed = 0.75
+expGrowthFactor = 1.25
 types = Array[ExtResource("4_s6peu")]([ExtResource("6_oaaqn"), ExtResource("7_30q73")])
-learnableSkills = Array[ExtResource("2_2yh1b")]([ExtResource("3_s6peu")])
+learnableSkills = Array[ExtResource("2_2yh1b")]([ExtResource("3_o5mf5"), ExtResource("4_md63h"), ExtResource("5_hydan"), ExtResource("6_ndtul"), ExtResource("7_7hpi2"), ExtResource("8_dxlgc"), ExtResource("3_s6peu"), ExtResource("10_1l7ig"), ExtResource("11_31y1j"), ExtResource("12_ju3og"), ExtResource("13_nlkgl")])
+levelUpSkills = Dictionary[int, ExtResource("2_2yh1b")]({
+1: ExtResource("3_o5mf5"),
+3: ExtResource("4_md63h"),
+6: ExtResource("5_hydan"),
+10: ExtResource("6_ndtul"),
+15: ExtResource("7_7hpi2"),
+22: ExtResource("8_dxlgc")
+})
+fortifyRecipe = Dictionary[String, int]({
+"banshee": 1
+})
 fortifyCost = 50
 enhanceCrystals = Array[String](["death", "sound"])
-crystals = 10
+crystals = 20
 crystalDrops = Array[ExtResource("1_183po")]([SubResource("Resource_30q73"), SubResource("Resource_7ktes"), SubResource("Resource_2poau")])
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

@@ -20,8 +20,6 @@ public partial class RSpellData : Resource
 	[Export] public int healPower {get; set;} = 0;
 	[Export] public float defenseFactorOnTarget {get; set;} = 1f;
 	
-	[Export] public StatEffect statEffect {get; set;} = StatEffect.None;
-	[Export] public int statMod {get; set;} = 0;
 	[Export] public int pAttackMod {get; set;} = 0;
 	[Export] public int mAttackMod {get; set;} = 0;
 	[Export] public int pDefenseMod {get; set;} = 0;
@@ -83,16 +81,6 @@ public partial class RSpellData : Resource
 			lines.Add($"Target Defense: {defenseFactorOnTarget:0.0}");
 		}
 		
-		/*if (statEffect != StatEffect.None)
-		{
-			System.Collections.Generic.List<string> sublines = new();
-			
-			sublines.Add($"Stat bonuses to {StatLabel()}");
-			sublines.Add($"Bonus factor: {statMod}");
-			
-			lines.Add(string.Join("\n", sublines));
-		}*/
-		
 		if (HasStatMods())
 		{
 			System.Collections.Generic.List<string> sublines = new();
@@ -149,21 +137,6 @@ public partial class RSpellData : Resource
 		TargetPattern.AllAllies => "All Allies",
 		TargetPattern.AllEnemies => "All Enemies",
 		TargetPattern.AllUnits => "All Units",
-		_ => "None"
-	};
-	
-	string StatLabel() => statEffect switch
-	{
-		StatEffect.PAttack => "Physical Attack",
-		StatEffect.MAttack => "Magical Attack",
-		StatEffect.PDefense => "Physical Defense",
-		StatEffect.MDefense => "Magical Defense",
-		StatEffect.Speed => "Speed",
-		StatEffect.AllAttack => "Attack Stats",
-		StatEffect.AllDefense => "Defense Stats",
-		StatEffect.AllPhysical => "Physical Stats",
-		StatEffect.AllMagical => "Magical Stats",
-		StatEffect.AllStats => "All Stats",
 		_ => "None"
 	};
 }
