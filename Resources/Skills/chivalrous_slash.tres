@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://36xevvj7qfvs"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_bmj7u"]
+[ext_resource type="Resource" uid="uid://dddyhi1m7v67r" path="res://Resources/TypeData/metal.tres" id="2_bffdo"]
+
+[resource]
+script = ExtResource("1_bmj7u")
+id = "chivalrous_slash"
+name = "Chivalrous Slash"
+type = ExtResource("2_bffdo")
+cost = 5
+isMagicalDefense = true
+power = 10
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

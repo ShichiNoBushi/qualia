@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://fprxsusvf8wi"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_b8spv"]
+[ext_resource type="Resource" uid="uid://dddyhi1m7v67r" path="res://Resources/TypeData/metal.tres" id="2_1q804"]
+
+[resource]
+script = ExtResource("1_b8spv")
+id = "vow_of_steel"
+name = "Vow of Steel"
+type = ExtResource("2_1q804")
+cost = 6
+pDefenseMod = 1
+mDefenseMod = 1
+modChance = 1.0
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

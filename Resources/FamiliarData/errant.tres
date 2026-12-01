@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="RFamiliarData" format=3 uid="uid://bim81mwpryc2k"]
+
+[ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_iahx8"]
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_epd4j"]
+[ext_resource type="Resource" uid="uid://c1xvkfu618e2m" path="res://Resources/Skills/shield_charge.tres" id="3_52q1m"]
+[ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_e8pmh"]
+[ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_plm66"]
+[ext_resource type="Resource" uid="uid://xq1ysnku8gnx" path="res://Resources/Skills/harden.tres" id="4_ty5wd"]
+[ext_resource type="Resource" uid="uid://36xevvj7qfvs" path="res://Resources/Skills/chivalrous_slash.tres" id="5_cqnaj"]
+[ext_resource type="Resource" uid="uid://dddyhi1m7v67r" path="res://Resources/TypeData/metal.tres" id="5_epd4j"]
+[ext_resource type="Resource" uid="uid://bjc3sb856vv3t" path="res://Resources/Skills/cover.tres" id="6_lc4x4"]
+[ext_resource type="Resource" uid="uid://crmx114540u8p" path="res://Resources/Skills/oathguard.tres" id="7_r84qu"]
+[ext_resource type="Resource" uid="uid://qu141fddhrgk" path="res://Resources/Skills/joust.tres" id="8_wokk4"]
+[ext_resource type="Resource" uid="uid://dklaojj8nj1xh" path="res://Resources/Skills/strike.tres" id="9_3hv4k"]
+[ext_resource type="Resource" uid="uid://355306yaeck4" path="res://Resources/Skills/frighten.tres" id="10_th7mq"]
+[ext_resource type="Resource" uid="uid://bqy6da0avoi5x" path="res://Resources/Skills/stone_fist.tres" id="11_2nnce"]
+[ext_resource type="Resource" uid="uid://fprxsusvf8wi" path="res://Resources/Skills/vow_of_steel.tres" id="12_oftvy"]
+[ext_resource type="Resource" uid="uid://h2il4svthmyp" path="res://Resources/Skills/reforge.tres" id="13_5f4y8"]
+
+[sub_resource type="Resource" id="Resource_fq04j"]
+script = ExtResource("1_iahx8")
+crystalId = "metal"
+amount = 2
+chance = 0.5
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[sub_resource type="Resource" id="Resource_ro7t1"]
+script = ExtResource("1_iahx8")
+crystalId = "errant"
+amount = 1
+chance = 0.15
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[resource]
+script = ExtResource("3_e8pmh")
+id = "errant"
+name = "Errant"
+description = "An animated suit of knight's armor. Carries the same chivalrous spirit as who once wore it."
+baseEnergy = 12
+basePAttack = 6
+basePDefense = 7
+baseMDefense = 5
+baseSpeed = 4
+levelEnergy = 1.25
+levelPAttack = 1.0
+levelPDefense = 1.25
+levelMDefense = 0.75
+expGrowthFactor = 1.25
+types = Array[ExtResource("4_plm66")]([ExtResource("5_epd4j")])
+learnableSkills = Array[ExtResource("2_epd4j")]([ExtResource("3_52q1m"), ExtResource("4_ty5wd"), ExtResource("5_cqnaj"), ExtResource("6_lc4x4"), ExtResource("7_r84qu"), ExtResource("8_wokk4"), ExtResource("9_3hv4k"), ExtResource("10_th7mq"), ExtResource("11_2nnce"), ExtResource("12_oftvy"), ExtResource("13_5f4y8")])
+levelUpSkills = Dictionary[int, ExtResource("2_epd4j")]({
+1: ExtResource("3_52q1m"),
+5: ExtResource("4_ty5wd"),
+9: ExtResource("5_cqnaj"),
+14: ExtResource("6_lc4x4"),
+19: ExtResource("7_r84qu"),
+25: ExtResource("8_wokk4")
+})
+fortifyRecipe = Dictionary[String, int]({
+"errant": 1
+})
+fortifyCost = 20
+enhanceCrystals = Array[String](["metal"])
+crystals = 20
+crystalDrops = Array[ExtResource("1_iahx8")]([SubResource("Resource_fq04j"), SubResource("Resource_ro7t1")])
+metadata/_custom_type_script = "uid://c6t16g27uf4ia"

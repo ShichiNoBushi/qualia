@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://c1xvkfu618e2m"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_doh0v"]
+[ext_resource type="Resource" uid="uid://dddyhi1m7v67r" path="res://Resources/TypeData/metal.tres" id="2_hc0oe"]
+
+[resource]
+script = ExtResource("1_doh0v")
+id = "shield_charge"
+name = "Shield Charge"
+type = ExtResource("2_hc0oe")
+cost = 5
+speedFactor = 1.5
+power = 7
+defenseFactorOnUser = 1.5
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"
