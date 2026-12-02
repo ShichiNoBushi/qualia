@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="REncounterData" format=3 uid="uid://ddkk7t0s2irrb"]
+
+[ext_resource type="Script" uid="uid://dki63xii04tcd" path="res://Scripts/RFamiliarSpawn.cs" id="1_ta8jk"]
+[ext_resource type="Script" uid="uid://ctnjg4mtw7rfj" path="res://Scripts/REncounterData.cs" id="2_7o8kn"]
+[ext_resource type="Resource" uid="uid://bx7kqbxf6evkp" path="res://Resources/FamiliarData/banshee.tres" id="2_ir4n0"]
+
+[sub_resource type="Resource" id="Resource_ir4n0"]
+script = ExtResource("1_ta8jk")
+familiar = ExtResource("2_ir4n0")
+minLevel = 9
+maxLevel = 12
+metadata/_custom_type_script = "uid://dki63xii04tcd"
+
+[resource]
+script = ExtResource("2_7o8kn")
+id = "banshee1"
+name = "Banshee x1"
+familiarList = Array[ExtResource("1_ta8jk")]([SubResource("Resource_ir4n0")])
+metadata/_custom_type_script = "uid://ctnjg4mtw7rfj"
