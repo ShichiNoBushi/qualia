@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RFamiliarData" format=3 uid="uid://cpvg7ho723lwx"]
+
+[ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_8ap0r"]
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_jib8h"]
+[ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_jr0h5"]
+[ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_5o87n"]
+
+[resource]
+script = ExtResource("3_jr0h5")
+id = "mere_lady"
+name = "Mere Lady"
+baseEnergy = 17
+basePAttack = 4
+baseMAttack = 7
+basePDefense = 4
+baseMDefense = 8
+baseSpeed = 5
+levelEnergy = 1.75
+levelPAttack = 0.75
+levelMAttack = 1.25
+levelPDefense = 0.75
+levelMDefense = 1.25
+levelSpeed = 0.75
+expGrowthFactor = 2.0
+metadata/_custom_type_script = "uid://c6t16g27uf4ia"
