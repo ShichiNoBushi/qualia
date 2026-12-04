@@ -39,6 +39,7 @@
 [ext_resource type="Resource" uid="uid://b7lxg826sofw1" path="res://Resources/Encounters/wisp1.tres" id="35_7hjg7"]
 [ext_resource type="Resource" uid="uid://ddkk7t0s2irrb" path="res://Resources/Encounters/banshee1.tres" id="36_wvo6w"]
 [ext_resource type="Resource" uid="uid://cc7knhxdktcq2" path="res://Resources/Encounters/undine2-2.tres" id="37_lamkf"]
+[ext_resource type="Resource" uid="uid://stlgbr2iqx1a" path="res://Resources/Encounters/mere_lady1.tres" id="37_wvo6w"]
 [ext_resource type="Resource" uid="uid://du3xl5ebcf6ut" path="res://Resources/Encounters/wisp_banshee.tres" id="38_j4448"]
 
 [sub_resource type="Resource" id="Resource_ov7jo"]
@@ -247,6 +248,7 @@ polygon = PackedVector2Array(0, 0, 576, 0, 576, 352, 0, 352)
 position = Vector2(-352, 1728)
 script = ExtResource("6_vi3vx")
 smallEncounters = Array[ExtResource("13_tbxb0")]([ExtResource("34_1bs4t"), ExtResource("35_7hjg7"), ExtResource("36_wvo6w")])
+rareEncounters = Array[ExtResource("13_tbxb0")]([ExtResource("37_wvo6w")])
 largeEncounters = Array[ExtResource("13_tbxb0")]([ExtResource("37_lamkf"), ExtResource("38_j4448")])
 smallSparkScene = ExtResource("12_jkuiv")
 largeSparkScene = ExtResource("15_ngc2t")

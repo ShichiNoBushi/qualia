@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://cmwm4olr5dkge"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_lr6e3"]
+[ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="2_so64h"]
+
+[resource]
+script = ExtResource("1_lr6e3")
+id = "unwounded"
+name = "Unwounded"
+type = ExtResource("2_so64h")
+targetPattern = 2
+cost = 5
+speedFactor = 1.5
+isMagicalAttack = true
+healPower = 2
+defenseFactorOnTarget = 2.0
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

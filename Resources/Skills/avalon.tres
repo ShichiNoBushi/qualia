@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://c53a1qbcvjhap"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_t7kbj"]
+[ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="2_dcu34"]
+
+[resource]
+script = ExtResource("1_t7kbj")
+id = "avalon"
+name = "Avalon"
+type = ExtResource("2_dcu34")
+targetPattern = 4
+cost = 10
+isMagicalAttack = true
+healPower = 2
+mDefenseMod = 1
+modChance = 1.0
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

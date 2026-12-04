@@ -3,12 +3,49 @@
 [ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_8ap0r"]
 [ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_jib8h"]
 [ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_jr0h5"]
+[ext_resource type="Resource" uid="uid://csnfipb4218ah" path="res://Resources/Skills/tidal_jet.tres" id="3_o85u1"]
 [ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_5o87n"]
+[ext_resource type="Resource" uid="uid://bm75s420je7fg" path="res://Resources/Skills/mend.tres" id="4_fcwnn"]
+[ext_resource type="Resource" uid="uid://css613ggdseag" path="res://Resources/Skills/oathbound.tres" id="5_7hse0"]
+[ext_resource type="Resource" uid="uid://dybdk0uy6wxs2" path="res://Resources/TypeData/water.tres" id="5_jr0h5"]
+[ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="6_5o87n"]
+[ext_resource type="Resource" uid="uid://cmwm4olr5dkge" path="res://Resources/Skills/unwounded.tres" id="6_xkmgf"]
+[ext_resource type="Resource" uid="uid://cxpcy7w3l6gao" path="res://Resources/Skills/excaliburs_gift.tres" id="7_0pe86"]
+[ext_resource type="Resource" uid="uid://c53a1qbcvjhap" path="res://Resources/Skills/avalon.tres" id="8_3m3ty"]
+[ext_resource type="Resource" uid="uid://chhuw25ymeeyj" path="res://Resources/Skills/tide_wash.tres" id="9_ssue2"]
+[ext_resource type="Resource" uid="uid://co5mpbpqpm3bg" path="res://Resources/Skills/beguile.tres" id="10_0o684"]
+[ext_resource type="Resource" uid="uid://dwpi0ax2205ul" path="res://Resources/Skills/marshlight.tres" id="11_7nfio"]
+[ext_resource type="Resource" uid="uid://bnlob0e4kan4v" path="res://Resources/Skills/call_to_adventure.tres" id="12_ikt85"]
+[ext_resource type="Resource" uid="uid://glknfncgcvms" path="res://Resources/Skills/mere_mist.tres" id="13_t0rju"]
+[ext_resource type="Resource" uid="uid://jore2xwijimq" path="res://Resources/Skills/undertow.tres" id="14_l52va"]
+[ext_resource type="Resource" uid="uid://bcxgy45t0ysvp" path="res://Resources/Skills/the_long_road.tres" id="15_onm7c"]
+
+[sub_resource type="Resource" id="Resource_32mfn"]
+script = ExtResource("1_8ap0r")
+crystalId = "water"
+amount = 3
+chance = 0.4
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[sub_resource type="Resource" id="Resource_8nh1b"]
+script = ExtResource("1_8ap0r")
+crystalId = "light"
+amount = 3
+chance = 0.4
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[sub_resource type="Resource" id="Resource_f3y7s"]
+script = ExtResource("1_8ap0r")
+crystalId = "mere_lady"
+amount = 1
+chance = 0.05
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
 
 [resource]
 script = ExtResource("3_jr0h5")
 id = "mere_lady"
 name = "Mere Lady"
+description = "A fay of the lake that takes the form of a woman. She primarily appears before people with a great destiny."
 baseEnergy = 17
 basePAttack = 4
 baseMAttack = 7
@@ -22,4 +59,21 @@ levelPDefense = 0.75
 levelMDefense = 1.25
 levelSpeed = 0.75
 expGrowthFactor = 2.0
+types = Array[ExtResource("4_5o87n")]([ExtResource("5_jr0h5"), ExtResource("6_5o87n")])
+learnableSkills = Array[ExtResource("2_jib8h")]([ExtResource("3_o85u1"), ExtResource("4_fcwnn"), ExtResource("5_7hse0"), ExtResource("6_xkmgf"), ExtResource("7_0pe86"), ExtResource("8_3m3ty"), ExtResource("9_ssue2"), ExtResource("10_0o684"), ExtResource("11_7nfio"), ExtResource("12_ikt85"), ExtResource("13_t0rju"), ExtResource("14_l52va"), ExtResource("15_onm7c")])
+levelUpSkills = Dictionary[int, ExtResource("2_jib8h")]({
+1: ExtResource("3_o85u1"),
+5: ExtResource("4_fcwnn"),
+12: ExtResource("5_7hse0"),
+18: ExtResource("6_xkmgf"),
+24: ExtResource("7_0pe86"),
+30: ExtResource("8_3m3ty")
+})
+fortifyRecipe = Dictionary[String, int]({
+"mere_lady": 1
+})
+fortifyCost = 50
+enhanceCrystals = Array[String](["water", "light"])
+crystals = 200
+crystalDrops = Array[ExtResource("1_8ap0r")]([SubResource("Resource_32mfn"), SubResource("Resource_8nh1b"), SubResource("Resource_f3y7s")])
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

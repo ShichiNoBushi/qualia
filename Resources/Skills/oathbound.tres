@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://css613ggdseag"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_wbgu3"]
+[ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="2_c4f3o"]
+
+[resource]
+script = ExtResource("1_wbgu3")
+id = "oathbound"
+name = "Oathbound"
+type = ExtResource("2_c4f3o")
+targetPattern = 2
+cost = 4
+speedFactor = 1.25
+pDefenseMod = 1
+mDefenseMod = 1
+modChance = 1.0
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"

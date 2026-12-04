@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RSkillData" format=3 uid="uid://cxpcy7w3l6gao"]
+
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="1_t4mnb"]
+[ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="2_1aa0g"]
+
+[resource]
+script = ExtResource("1_t4mnb")
+id = "excaliburs_gift"
+name = "Excalibur's Gift"
+type = ExtResource("2_1aa0g")
+targetPattern = 2
+cost = 6
+speedFactor = 1.25
+pAttackMod = 2
+mAttackMod = 2
+modChance = 1.0
+metadata/_custom_type_script = "uid://b6eq1t25pw5wq"
