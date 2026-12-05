@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://bjurv3e0h7a2h" path="res://Resources/Skills/flame_wave.tres" id="6_w4j0m"]
 [ext_resource type="Resource" uid="uid://b6o7pydv4ro56" path="res://Resources/Skills/inferno_rush.tres" id="7_vgivi"]
 [ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="8_4c3qg"]
+[ext_resource type="Texture2D" uid="uid://pr8yggrv6kee" path="res://Resources/Assets/Familiar Portraits/salamander.png" id="8_uy5cm"]
 [ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="9_61sjf"]
 [ext_resource type="Resource" uid="uid://dk4ledvumjlao" path="res://Resources/TypeData/fire.tres" id="10_sw6qi"]
 
@@ -24,9 +25,6 @@ crystalId = "salamander"
 amount = 1
 chance = 0.2
 metadata/_custom_type_script = "uid://chsfsb1luf0id"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qedgj"]
-load_path = "res://.godot/imported/crocodile 1.png-c84d5a6a9469afbf128b9b1302ccb5d8.ctex"
 
 [resource]
 script = ExtResource("8_4c3qg")
@@ -57,5 +55,5 @@ fortifyCost = 10
 enhanceCrystals = Array[String](["fire"])
 crystals = 10
 crystalDrops = Array[ExtResource("1_6ydrh")]([SubResource("Resource_vi3vx"), SubResource("Resource_utdyw")])
-portrait = SubResource("CompressedTexture2D_qedgj")
+portrait = ExtResource("8_uy5cm")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

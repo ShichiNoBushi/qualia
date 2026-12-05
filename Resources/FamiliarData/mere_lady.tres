@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://glknfncgcvms" path="res://Resources/Skills/mere_mist.tres" id="13_t0rju"]
 [ext_resource type="Resource" uid="uid://jore2xwijimq" path="res://Resources/Skills/undertow.tres" id="14_l52va"]
 [ext_resource type="Resource" uid="uid://bcxgy45t0ysvp" path="res://Resources/Skills/the_long_road.tres" id="15_onm7c"]
+[ext_resource type="Texture2D" uid="uid://d2nkqny24cjju" path="res://Resources/Assets/Familiar Portraits/mere_lady.png" id="16_fcwnn"]
 
 [sub_resource type="Resource" id="Resource_32mfn"]
 script = ExtResource("1_8ap0r")
@@ -76,4 +77,5 @@ fortifyCost = 50
 enhanceCrystals = Array[String](["water", "light"])
 crystals = 200
 crystalDrops = Array[ExtResource("1_8ap0r")]([SubResource("Resource_32mfn"), SubResource("Resource_8nh1b"), SubResource("Resource_f3y7s")])
+portrait = ExtResource("16_fcwnn")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

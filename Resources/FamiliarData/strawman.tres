@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_gtxmu"]
 [ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_ok4vb"]
 [ext_resource type="Resource" uid="uid://d0jcxepf2p41t" path="res://Resources/Skills/straw_jab.tres" id="3_1e8go"]
-[ext_resource type="Texture2D" uid="uid://je4s5gx02s6d" path="res://Resources/Assets/Retro Monsters (111)/dummy.png" id="3_oljot"]
 [ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_qtixy"]
 [ext_resource type="Resource" uid="uid://355306yaeck4" path="res://Resources/Skills/frighten.tres" id="4_c8hkn"]
 [ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_oljot"]
@@ -14,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://4gvg6ahwc475" path="res://Resources/Skills/chaff_burst.tres" id="8_3jm3r"]
 [ext_resource type="Resource" uid="uid://bqy6da0avoi5x" path="res://Resources/Skills/stone_fist.tres" id="9_r88tw"]
 [ext_resource type="Resource" uid="uid://d33jbub3n6sui" path="res://Resources/Skills/lull.tres" id="10_ww4b6"]
+[ext_resource type="Texture2D" uid="uid://p8em4thpm0c1" path="res://Resources/Assets/Familiar Portraits/strawman.png" id="11_1e8go"]
 
 [sub_resource type="Resource" id="Resource_13gal"]
 script = ExtResource("1_gtxmu")
@@ -60,5 +60,5 @@ fortifyCost = 20
 enhanceCrystals = Array[String](["plant"])
 crystals = 10
 crystalDrops = Array[ExtResource("1_gtxmu")]([SubResource("Resource_13gal"), SubResource("Resource_igguw")])
-portrait = ExtResource("3_oljot")
+portrait = ExtResource("11_1e8go")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

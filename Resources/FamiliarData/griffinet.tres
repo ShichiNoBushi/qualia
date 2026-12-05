@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://b4m8ihs2ppvka" path="res://Resources/Skills/cutting_wind.tres" id="6_0qedg"]
 [ext_resource type="Resource" uid="uid://b3qd1qtlid21b" path="res://Resources/Skills/heraldric_cry.tres" id="7_hulse"]
 [ext_resource type="Resource" uid="uid://3br1rmkli3ri" path="res://Resources/Skills/tempest.tres" id="8_nk03i"]
+[ext_resource type="Texture2D" uid="uid://c2xba8l8xgcpb" path="res://Resources/Assets/Familiar Portraits/griffinet.png" id="9_a4pyd"]
 [ext_resource type="Resource" uid="uid://bm3wn73wi50mo" path="res://Resources/TypeData/beast.tres" id="11_52qy6"]
 [ext_resource type="Resource" uid="uid://dlfm5o05ysdd7" path="res://Resources/TypeData/air.tres" id="12_biosr"]
 
@@ -65,4 +66,5 @@ fortifyCost = 20
 enhanceCrystals = Array[String](["beast", "air"])
 crystals = 30
 crystalDrops = Array[ExtResource("1_qqgqa")]([SubResource("Resource_e8ari"), SubResource("Resource_u6saq"), SubResource("Resource_knbh5")])
+portrait = ExtResource("9_a4pyd")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

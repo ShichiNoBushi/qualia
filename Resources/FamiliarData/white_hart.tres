@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://bcxgy45t0ysvp" path="res://Resources/Skills/the_long_road.tres" id="7_j50hf"]
 [ext_resource type="Resource" uid="uid://dwpi0ax2205ul" path="res://Resources/Skills/marshlight.tres" id="8_d5dpu"]
 [ext_resource type="Resource" uid="uid://b3qd1qtlid21b" path="res://Resources/Skills/heraldric_cry.tres" id="9_qb1my"]
+[ext_resource type="Texture2D" uid="uid://d0nk2m2mvstj" path="res://Resources/Assets/Familiar Portraits/white_hart.png" id="10_qfdyg"]
 [ext_resource type="Resource" uid="uid://bm3wn73wi50mo" path="res://Resources/TypeData/beast.tres" id="12_ffdsx"]
 [ext_resource type="Resource" uid="uid://ko1ju5iliqbr" path="res://Resources/TypeData/light.tres" id="13_wt36k"]
 
@@ -69,4 +70,5 @@ fortifyCost = 50
 enhanceCrystals = Array[String](["beast", "light"])
 crystals = 200
 crystalDrops = Array[ExtResource("1_ygh25")]([SubResource("Resource_m5ult"), SubResource("Resource_ubgsy"), SubResource("Resource_2twuq")])
+portrait = ExtResource("10_qfdyg")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

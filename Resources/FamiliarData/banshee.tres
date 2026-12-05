@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://bfwwkjtoqlqja" path="res://Resources/Skills/lament.tres" id="11_31y1j"]
 [ext_resource type="Resource" uid="uid://6mjhnp4piham" path="res://Resources/Skills/death_knell.tres" id="12_ju3og"]
 [ext_resource type="Resource" uid="uid://beuudfhl7hcnt" path="res://Resources/Skills/spectral_veil.tres" id="13_nlkgl"]
+[ext_resource type="Texture2D" uid="uid://dp2c115lsvmjq" path="res://Resources/Assets/Familiar Portraits/banshee.png" id="14_md63h"]
 
 [sub_resource type="Resource" id="Resource_30q73"]
 script = ExtResource("1_183po")
@@ -70,4 +71,5 @@ fortifyCost = 50
 enhanceCrystals = Array[String](["death", "sound"])
 crystals = 20
 crystalDrops = Array[ExtResource("1_183po")]([SubResource("Resource_30q73"), SubResource("Resource_7ktes"), SubResource("Resource_2poau")])
+portrait = ExtResource("14_md63h")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

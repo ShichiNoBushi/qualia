@@ -12,7 +12,7 @@
 [ext_resource type="Resource" uid="uid://355306yaeck4" path="res://Resources/Skills/frighten.tres" id="8_a374h"]
 [ext_resource type="Resource" uid="uid://d0jcxepf2p41t" path="res://Resources/Skills/straw_jab.tres" id="9_rh6gh"]
 [ext_resource type="Resource" uid="uid://4gvg6ahwc475" path="res://Resources/Skills/chaff_burst.tres" id="10_fc1eo"]
-[ext_resource type="Texture2D" uid="uid://qrukq46alyox" path="res://Resources/Assets/Retro Monsters (111)/onion 1.png" id="11_yfgi7"]
+[ext_resource type="Texture2D" uid="uid://b8jkw30k54y2s" path="res://Resources/Assets/Familiar Portraits/mandrake.png" id="11_p3xde"]
 [ext_resource type="Resource" uid="uid://dp8efvfgso2va" path="res://Resources/TypeData/plant.tres" id="14_xc13d"]
 [ext_resource type="Resource" uid="uid://8eyicnkeabau" path="res://Resources/TypeData/sound.tres" id="15_s04mr"]
 
@@ -67,5 +67,5 @@ fortifyCost = 10
 enhanceCrystals = Array[String](["plant", "sound"])
 crystals = 10
 crystalDrops = Array[ExtResource("1_23l8e")]([SubResource("Resource_i7e7t"), SubResource("Resource_yxl7c"), SubResource("Resource_1q6jq")])
-portrait = ExtResource("11_yfgi7")
+portrait = ExtResource("11_p3xde")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

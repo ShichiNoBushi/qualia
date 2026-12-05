@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://bqy6da0avoi5x" path="res://Resources/Skills/stone_fist.tres" id="11_2nnce"]
 [ext_resource type="Resource" uid="uid://fprxsusvf8wi" path="res://Resources/Skills/vow_of_steel.tres" id="12_oftvy"]
 [ext_resource type="Resource" uid="uid://h2il4svthmyp" path="res://Resources/Skills/reforge.tres" id="13_5f4y8"]
+[ext_resource type="Texture2D" uid="uid://xny4obsh52at" path="res://Resources/Assets/Familiar Portraits/errant.png" id="14_ty5wd"]
 
 [sub_resource type="Resource" id="Resource_fq04j"]
 script = ExtResource("1_iahx8")
@@ -63,4 +64,5 @@ fortifyCost = 20
 enhanceCrystals = Array[String](["metal"])
 crystals = 20
 crystalDrops = Array[ExtResource("1_iahx8")]([SubResource("Resource_fq04j"), SubResource("Resource_ro7t1")])
+portrait = ExtResource("14_ty5wd")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

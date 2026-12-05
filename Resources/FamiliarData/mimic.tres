@@ -12,7 +12,7 @@
 [ext_resource type="Resource" uid="uid://bjc3sb856vv3t" path="res://Resources/Skills/cover.tres" id="8_qogg7"]
 [ext_resource type="Resource" uid="uid://bqy6da0avoi5x" path="res://Resources/Skills/stone_fist.tres" id="9_kqv8g"]
 [ext_resource type="Resource" uid="uid://d1vfmu66yh0r8" path="res://Resources/Skills/pinch_n_swap.tres" id="10_y1vl6"]
-[ext_resource type="Texture2D" uid="uid://cu25sovje8i10" path="res://Resources/Assets/Retro Monsters (111)/mimic.png" id="11_jivv6"]
+[ext_resource type="Texture2D" uid="uid://bu5vwave8uxe7" path="res://Resources/Assets/Familiar Portraits/mimic_alt.png" id="11_j5k24"]
 [ext_resource type="Resource" uid="uid://bm3wn73wi50mo" path="res://Resources/TypeData/beast.tres" id="14_d8xiq"]
 [ext_resource type="Resource" uid="uid://7tf0g0q3yixl" path="res://Resources/TypeData/earth.tres" id="15_4r1xd"]
 
@@ -67,5 +67,5 @@ fortifyCost = 20
 enhanceCrystals = Array[String](["beast", "earth"])
 crystals = 20
 crystalDrops = Array[ExtResource("1_r0run")]([SubResource("Resource_ysvrs"), SubResource("Resource_jissm"), SubResource("Resource_3tx51")])
-portrait = ExtResource("11_jivv6")
+portrait = ExtResource("11_j5k24")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"

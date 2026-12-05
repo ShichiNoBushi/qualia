@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://chhuw25ymeeyj" path="res://Resources/Skills/tide_wash.tres" id="5_ywmsj"]
 [ext_resource type="Resource" uid="uid://jore2xwijimq" path="res://Resources/Skills/undertow.tres" id="6_elnne"]
 [ext_resource type="Resource" uid="uid://b6yvewnuqmjhq" path="res://Resources/Skills/rainfall.tres" id="7_40uju"]
-[ext_resource type="Texture2D" uid="uid://dox7wt8huyy0o" path="res://Resources/Assets/Retro Monsters (111)/ugly fish 1.png" id="8_uh6r1"]
+[ext_resource type="Texture2D" uid="uid://c2m4gpa0p2sed" path="res://Resources/Assets/Familiar Portraits/undine.png" id="8_ynv6j"]
 [ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="9_lqtgh"]
 [ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="10_m2bhq"]
 [ext_resource type="Resource" uid="uid://dybdk0uy6wxs2" path="res://Resources/TypeData/water.tres" id="11_q6rko"]
@@ -52,5 +52,5 @@ fortifyCost = 10
 enhanceCrystals = Array[String](["water"])
 crystals = 10
 crystalDrops = Array[ExtResource("1_ynv6j")]([SubResource("Resource_fgwjc"), SubResource("Resource_ov7jo")])
-portrait = ExtResource("8_uh6r1")
+portrait = ExtResource("8_ynv6j")
 metadata/_custom_type_script = "uid://c6t16g27uf4ia"
