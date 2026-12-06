@@ -112,7 +112,6 @@ tile_set = ExtResource("1_08va7")
 
 [node name="Player" parent="YSort" unique_id=838609280 instance=ExtResource("2_pnsqa")]
 position = Vector2(624, 528)
-scale = Vector2(2, 2)
 
 [node name="Camera2D" type="Camera2D" parent="YSort/Player" unique_id=1774200387]
 
