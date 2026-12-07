@@ -4,10 +4,12 @@ using System;
 public partial class Player : CharacterBody2D
 {
 	[Export] public float speed {get; set;} = 300.0f;
+	[Export] public float runMult {get; set;} = 2f;
 	public Projector projector {get; set;}
 	
 	public AnimatedSprite2D sprite;
 	public AnimationPlayer animation;
+	public bool isRunning = false;
 	public string lastAnim;
 	public Vector2 facing = Vector2.Down;
 	
@@ -52,15 +54,15 @@ public partial class Player : CharacterBody2D
 			}
 		}
 		
-		if (facing != Vector2.Zero)
+		/*if (facing != Vector2.Zero)
 		{
 			if (Mathf.Abs(facing.X) > Mathf.Abs(facing.Y))
 			{
-				lastAnim = facing.X > 0 ? "walk_right" : "walk_left";
+				lastAnim = facing.X > 0 ? "idle_right" : "idle_left";
 			}
 			else
 			{
-				lastAnim = facing.Y > 0 ? "walk_front" : "walk_back";
+				lastAnim = facing.Y > 0 ? "idle_front" : "idle_back";
 			}
 			
 			sprite.Play(lastAnim);
@@ -70,29 +72,33 @@ public partial class Player : CharacterBody2D
 			sprite.Play("walk_front");
 			lastAnim = "walk_front";
 		}
-		sprite.Pause();
+		sprite.Pause();*/
+		
+		UpdateAnimation();
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 velocity = Velocity;
-
 		// Get the input direction and handle the movement/deceleration.
 		// As good practice, you should replace UI actions with custom gameplay actions.
 		Vector2 direction = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down");
+		//isRunning = Input.IsActionPressed("run");
+		
 		if (direction != Vector2.Zero)
 		{
 			facing = direction;
-			Velocity = direction * speed;
-			PlayWalkAnim(direction);
+			Velocity = direction.Normalized() * speed * (isRunning ? runMult : 1f);
+			//PlayWalkAnim(direction);
+			
 		}
 		else
 		{
 			Velocity = Vector2.Zero;
-			sprite.Pause();
+			//sprite.Pause();
 		}
 
 		MoveAndSlide();
+		UpdateAnimation();
 	}
 	
 	public override void _UnhandledInput(InputEvent e)
@@ -161,6 +167,38 @@ public partial class Player : CharacterBody2D
 			sprite.Play(anim);
 			lastAnim = anim;
 		}
+	}
+	
+	public void UpdateAnimation()
+	{
+		string state = Velocity.LengthSquared() < 1f ? "idle" : (isRunning ? "run" : "walk");
+		string dir = FacingToSuffix(facing);
+		string anim = $"{state}_{dir}";
+		
+		if (anim != lastAnim)
+		{
+			sprite.Play(anim);
+			lastAnim = anim;
+		}
+	}
+	
+	public string FacingToSuffix(Vector2 dir)
+	{
+		float angle = dir.Angle();
+		int sector = Mathf.RoundToInt(angle / (Mathf.Pi / 4f)) & 7;
+		
+		return sector switch
+		{
+			0 => "right",
+			1 => "fr_right",
+			2 => "front",
+			3 => "fr_left",
+			4 => "left",
+			5 => "bk_left",
+			6 => "back",
+			7 => "bk_right",
+			_ => "front"
+		};
 	}
 	
 	public void SetInvulnerable()
