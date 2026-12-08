@@ -197,7 +197,7 @@ public partial class GameMenu : CanvasLayer
 			return;
 		}
 		
-		if (!e.IsActionPressed("ui_cancel"))
+		if (!e.IsActionPressed("menu"))
 		{
 			return;
 		}

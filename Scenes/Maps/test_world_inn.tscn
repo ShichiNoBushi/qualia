@@ -4,10 +4,9 @@
 [ext_resource type="TileSet" uid="uid://dq20sdjokbl3g" path="res://Resources/Assets/outside_tile_set.tres" id="2_7f12l"]
 [ext_resource type="PackedScene" uid="uid://lu8efndp1odm" path="res://Scenes/Characters/player.tscn" id="3_qbswe"]
 [ext_resource type="PackedScene" uid="uid://d1wgptwxtbgi3" path="res://Scenes/Characters/inn_npc.tscn" id="3_w2cb1"]
+[ext_resource type="Script" uid="uid://h3nu4rdppjc5" path="res://Scripts/RDialogChoice.cs" id="5_5in4v"]
 [ext_resource type="Script" uid="uid://c2vhh7koyfe54" path="res://Scripts/MapTransition.cs" id="5_bh5it"]
 [ext_resource type="Script" uid="uid://mlrtfv1dc86w" path="res://Scripts/RDialog.cs" id="5_qbswe"]
-
-[sub_resource type="CSharpScript" id="CSharpScript_pll4v"]
 
 [sub_resource type="Resource" id="Resource_s0v22"]
 script = ExtResource("5_qbswe")
@@ -41,7 +40,6 @@ y_sort_enabled = true
 
 [node name="Player" parent="YSort" unique_id=838609280 instance=ExtResource("3_qbswe")]
 position = Vector2(176, 240)
-scale = Vector2(2, 2)
 
 [node name="InnNPC" parent="YSort" unique_id=1563121890 node_paths=PackedStringArray("safeMarker") instance=ExtResource("3_w2cb1")]
 position = Vector2(176, 80)
