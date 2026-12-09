@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RProjectorData" format=3 uid="uid://duy7tdm6w1eyk"]
 
-[ext_resource type="Texture2D" uid="uid://c1gr7n561upn7" path="res://Resources/Assets/Sprites/wizardf_walk_1.png" id="1_tpdsh"]
+[ext_resource type="Texture2D" uid="uid://vny0rj7qxjbg" path="res://Resources/Assets/Projector Portraits/projector_player.png" id="1_tpdsh"]
 [ext_resource type="Script" uid="uid://gfgke8c4gxem" path="res://Scripts/RProjectorData.cs" id="2_at88p"]
 
 [resource]
