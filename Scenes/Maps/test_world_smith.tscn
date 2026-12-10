@@ -54,8 +54,8 @@ itemStock = Dictionary[String, int]({
 "undine": 1,
 "water": -1
 })
-compatibleRecipes = Array[String](["gnome_cr", "salamander_cr", "sylph_cr", "undine_cr", "gnome_pr", "salamander_pr", "sylph_pr", "undine_pr"])
-knownRecipes = Array[String](["gnome_cr", "salamander_cr", "sylph_cr", "undine_cr", "gnome_pr", "salamander_pr", "sylph_pr", "undine_pr"])
+compatibleRecipes = Array[String](["gnome_cr", "salamander_cr", "sylph_cr", "undine_cr", "strawman_cr", "mandrake_cr", "griffinet_cr", "puckling_cr", "will_o_wisp_cr", "delvekin_cr", "banshee_cr", "mimic_cr", "errant_cr", "white_hart_cr", "mere_lady_cr", "gnome_pr", "salamander_pr", "sylph_pr", "undine_pr", "strawman_pr", "mandrake_cr", "griffinet_pr", "puckling_pr", "will_o_wisp_pr", "delvekin_pr", "banshee_pr", "mimic_pr", "errant_pr", "white_hart_pr", "mere_lady_pr"])
+knownRecipes = Array[String](["gnome_cr", "salamander_cr", "sylph_cr", "undine_cr", "strawman_cr", "mandrake_cr", "griffinet_cr", "puckling_cr", "will_o_wisp_cr", "delvekin_cr", "banshee_cr", "mimic_cr", "errant_cr", "white_hart_cr", "mere_lady_cr", "gnome_pr", "salamander_pr", "sylph_pr", "undine_pr", "strawman_pr", "mandrake_pr", "griffinet_pr", "puckling_pr", "will_o_wisp_pr", "delvekin_pr", "banshee_pr", "mimic_pr", "errant_pr", "white_hart_pr", "mere_lady_pr"])
 name = "Forge"
 dialogs = Dictionary[String, Object]({
 "start": SubResource("Resource_qbswe")

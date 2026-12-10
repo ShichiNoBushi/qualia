@@ -6,5 +6,8 @@
 script = ExtResource("1_48eey")
 id = "griffinet_pr"
 resultId = "griffinet"
+ingredients = Dictionary[String, int]({
+"griffinet": 5
+})
 cost = 200
 metadata/_custom_type_script = "uid://bl50jm24c2jcp"
