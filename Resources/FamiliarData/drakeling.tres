@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="RFamiliarData" format=3 uid="uid://hsnglg734h4h"]
+
+[ext_resource type="Script" uid="uid://chsfsb1luf0id" path="res://Scripts/RCrystalDrop.cs" id="1_q7f11"]
+[ext_resource type="Script" uid="uid://b6eq1t25pw5wq" path="res://Scripts/RSkillData.cs" id="2_ohr5x"]
+[ext_resource type="Script" uid="uid://c6t16g27uf4ia" path="res://Scripts/RFamiliarData.cs" id="3_rlb2w"]
+[ext_resource type="Resource" uid="uid://c42fkg2d4j504" path="res://Resources/Skills/ember.tres" id="3_tart7"]
+[ext_resource type="Resource" uid="uid://b4o37jlpf8dbu" path="res://Resources/Skills/hoard_guard.tres" id="4_lwgco"]
+[ext_resource type="Script" uid="uid://3uin7wh74kon" path="res://Scripts/RTypeData.cs" id="4_w46wl"]
+[ext_resource type="Resource" uid="uid://cp57ijrla7ufh" path="res://Resources/Skills/fire_fang.tres" id="5_8wn23"]
+[ext_resource type="Resource" uid="uid://wxp8lu0so5ru" path="res://Resources/Skills/dragon_breath.tres" id="6_qgsdk"]
+[ext_resource type="Resource" uid="uid://dtt51vehupkc3" path="res://Resources/Skills/wyrmfire.tres" id="7_u3kes"]
+[ext_resource type="Resource" uid="uid://b6o7pydv4ro56" path="res://Resources/Skills/inferno_rush.tres" id="8_di7en"]
+[ext_resource type="Resource" uid="uid://bjurv3e0h7a2h" path="res://Resources/Skills/flame_wave.tres" id="9_0ha0v"]
+[ext_resource type="Resource" uid="uid://dl50a6t6kithj" path="res://Resources/Skills/devour_hoard.tres" id="10_gcqcc"]
+[ext_resource type="Resource" uid="uid://dno3a613pgngv" path="res://Resources/Skills/kindle.tres" id="11_o7fqq"]
+[ext_resource type="Texture2D" uid="uid://18awuff32ew0" path="res://Resources/Assets/Familiar Portraits/drakeling.png" id="12_lwgco"]
+[ext_resource type="Resource" uid="uid://dk4ledvumjlao" path="res://Resources/TypeData/fire.tres" id="14_wcw3v"]
+[ext_resource type="Resource" uid="uid://bm3wn73wi50mo" path="res://Resources/TypeData/beast.tres" id="15_f226e"]
+
+[sub_resource type="Resource" id="Resource_y8uet"]
+script = ExtResource("1_q7f11")
+crystalId = "fire"
+amount = 2
+chance = 0.6
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[sub_resource type="Resource" id="Resource_emspo"]
+script = ExtResource("1_q7f11")
+crystalId = "beast"
+amount = 2
+chance = 0.6
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[sub_resource type="Resource" id="Resource_3rkev"]
+script = ExtResource("1_q7f11")
+crystalId = "drakeling"
+amount = 1
+chance = 0.15
+metadata/_custom_type_script = "uid://chsfsb1luf0id"
+
+[resource]
+script = ExtResource("3_rlb2w")
+id = "drakeling"
+name = "Drakeling"
+description = "A wyvern that greedily hoards treasure and breathes fire. A weaker specimen of dragons no larger than a dog."
+baseEnergy = 15
+basePAttack = 6
+baseMAttack = 5
+basePDefense = 5
+baseSpeed = 4
+levelEnergy = 1.5
+levelPAttack = 1.25
+levelMAttack = 1.0
+levelPDefense = 1.0
+levelMDefense = 0.75
+expGrowthFactor = 1.5
+types = Array[ExtResource("4_w46wl")]([ExtResource("14_wcw3v"), ExtResource("15_f226e")])
+learnableSkills = Array[ExtResource("2_ohr5x")]([ExtResource("5_8wn23"), ExtResource("4_lwgco"), ExtResource("11_o7fqq"), ExtResource("6_qgsdk"), ExtResource("7_u3kes"), ExtResource("3_tart7"), ExtResource("8_di7en"), ExtResource("9_0ha0v"), ExtResource("10_gcqcc")])
+levelUpSkills = Dictionary[int, ExtResource("2_ohr5x")]({
+1: ExtResource("5_8wn23"),
+5: ExtResource("4_lwgco"),
+10: ExtResource("11_o7fqq"),
+16: ExtResource("6_qgsdk"),
+24: ExtResource("7_u3kes")
+})
+fortifyRecipe = Dictionary[String, int]({
+"drakeling": 1
+})
+fortifyCost = 20
+enhanceCrystals = Array[String](["fire", "beast"])
+crystals = 30
+crystalDrops = Array[ExtResource("1_q7f11")]([SubResource("Resource_y8uet"), SubResource("Resource_emspo"), SubResource("Resource_3rkev")])
+portrait = ExtResource("12_lwgco")
+metadata/_custom_type_script = "uid://c6t16g27uf4ia"

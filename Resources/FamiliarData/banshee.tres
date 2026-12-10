@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://bqwtwmp2vk8o8" path="res://Resources/Skills/dirge.tres" id="5_hydan"]
 [ext_resource type="Resource" uid="uid://be0yug4likqni" path="res://Resources/Skills/mourning_wail.tres" id="6_ndtul"]
 [ext_resource type="Resource" uid="uid://dkunwqmny4hfi" path="res://Resources/TypeData/death.tres" id="6_oaaqn"]
-[ext_resource type="Resource" uid="uid://k7txce5yly5d" path="res://Resources/Skills/whither.tres" id="7_7hpi2"]
+[ext_resource type="Resource" uid="uid://k7txce5yly5d" path="res://Resources/Skills/wither.tres" id="7_7hpi2"]
 [ext_resource type="Resource" uid="uid://8eyicnkeabau" path="res://Resources/TypeData/sound.tres" id="7_30q73"]
 [ext_resource type="Resource" uid="uid://yqugs0p21u8o" path="res://Resources/Skills/foretold.tres" id="8_dxlgc"]
 [ext_resource type="Resource" uid="uid://355306yaeck4" path="res://Resources/Skills/frighten.tres" id="10_1l7ig"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RForgeRecipe" format=3 uid="uid://bdg8m11kisy8e"]
+
+[ext_resource type="Script" uid="uid://bl50jm24c2jcp" path="res://Scripts/RForgeRecipe.cs" id="1_bw4wd"]
+
+[resource]
+script = ExtResource("1_bw4wd")
+id = "drakeling_pr"
+resultId = "drakeling"
+ingredients = Dictionary[String, int]({
+"drakeling": 5
+})
+cost = 200
+metadata/_custom_type_script = "uid://bl50jm24c2jcp"
