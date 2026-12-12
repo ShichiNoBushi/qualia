@@ -19,6 +19,10 @@ public partial class NPC : CharacterBody2D
 	[Export] public PackedScene battleScene {get; set;}
 
 	public AnimatedSprite2D sprite;
+	[Export] public bool mirrored = false;
+	
+	public Vector2 facing = Vector2.Down;
+	public string animState = "idle";
 	
 	public override void _Ready()
 	{
@@ -53,7 +57,7 @@ public partial class NPC : CharacterBody2D
 			ProcessMode = ProcessModeEnum.Disabled;
 		}
 		
-		sprite.Play("walk_front");
+		PlayDirectional(animState, facing);
 	}
 	
 	public void Interact(Player player)
@@ -74,9 +78,88 @@ public partial class NPC : CharacterBody2D
 	{
 		Vector2 d = target - GlobalPosition;
 		
-		string anim = Mathf.Abs(d.X) > Mathf.Abs(d.Y) ? (d.X > 0 ? "walk_right" : "walk_left") : (d.Y > 0 ? "walk_front" : "walk_back");
+		if (d == Vector2.Zero)
+		{
+			return;
+		}
 		
-		sprite.Play(anim);
+		facing = d;
+		PlayDirectional(animState, facing);
+	}
+	
+	public void PlayDirectional(string state, Vector2 dir)
+	{
+		string suffix = FacingToSuffix(dir);
+		
+		string anim = ResolveAnimation(state, suffix, out bool flip) ?? ResolveAnimation("idle", suffix, out flip);
+		
+		if (anim == null)
+		{
+			return;
+		}
+		
+		sprite.FlipH = flip;
+		
+		if (sprite.Animation.ToString() != anim || !sprite.IsPlaying())
+		{
+			sprite.Play(anim);
+		}
+	}
+	
+	public string FacingToSuffix(Vector2 dir)
+	{
+		int sector = Mathf.RoundToInt(dir.Angle() / (Mathf.Pi / 4f)) & 7;
+		return sector switch
+		{
+			0 => "right",
+			1 => "fr_right",
+			2 => "front",
+			3 => "fr_left",
+			4 => "left",
+			5 => "bk_left",
+			6 => "back",
+			7 => "bk_right",
+			_ => "front"
+		};
+	}
+	
+	private static string[] SuffixFallbacks(string suffix) => suffix switch
+	{
+		"fr_right" => new[] {"fr_right", "right", "front"},
+		"fr_left" => new[] {"fr_left", "front", "left"},
+		"bk_right" => new[] {"bk_right", "right", "back"},
+		"bk_left" => new[] {"bk_left", "back", "left"},
+		_ => new[] {suffix}
+	};
+	
+	private string ResolveAnimation(string state, string suffix, out bool flip)
+	{
+		flip = false;
+		SpriteFrames frames = sprite.SpriteFrames;
+		
+		foreach (string s in SuffixFallbacks(suffix))
+		{
+			string dir = s;
+			
+			if (mirrored && dir.EndsWith("left"))
+			{
+				dir = dir.Replace("left", "right");
+				flip = true;
+			}
+			else
+			{
+				flip = false;
+			}
+			
+			string name = $"{state}_{dir}";
+			if (frames.HasAnimation(name))
+			{
+				return name;
+			}
+		}
+		
+		flip = false;
+		return null;
 	}
 	
 	public virtual void AfterDialog(Player player)
