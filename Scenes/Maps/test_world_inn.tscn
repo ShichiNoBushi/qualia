@@ -43,7 +43,6 @@ position = Vector2(176, 240)
 
 [node name="InnNPC" parent="YSort" unique_id=1563121890 node_paths=PackedStringArray("safeMarker") instance=ExtResource("3_w2cb1")]
 position = Vector2(176, 80)
-scale = Vector2(2, 2)
 safeMarker = NodePath("../../Markers/safe")
 safeKey = "safe"
 name = "Healer"
