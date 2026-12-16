@@ -1947,6 +1947,24 @@ public partial class BattleSide : RefCounted
 		return false;
 	}
 	
+	public bool IsFamiliarActive(RFamiliarInstance instance)
+	{
+		if (instance == null)
+		{
+			return false;
+		}
+		
+		foreach (var actor in GetFamiliarList())
+		{
+			if (ReferenceEquals(actor.familiar, instance))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
 	public int GetPreferredOpenSlot()
 	{
 		foreach (int idx in slotPriority)
@@ -2301,6 +2319,87 @@ public class RandomProjectorAI : IEncounterAI
 	}
 }
 
+public class BasicProjectorAI : IEncounterAI
+{
+	public BattleCommand PickProjectorAction(BattleManager battle, BattleSide side)
+	{
+		Projector proj = side.projector;
+		
+		if (proj == null)
+		{
+			return null;
+		}
+		
+		if (TrySummon(battle, side, out var summon))
+		{
+			return summon;
+		}
+		
+		return CommandFactory.Focus(side);
+	}
+	
+	public BattleCommand PickFamiliarAction(BattleManager battle, FamiliarActor fam)
+	{
+		//temporary random action
+		int roll = (int)(GD.Randi() % 5);
+		
+		GD.Print($"AI {fam.name} rolls {roll} to select action...");
+		
+		switch (roll)
+		{
+			case 0:
+			case 1:
+				return (BattleCommand)CommandFactory.AttackRandom(battle, fam)
+					?? CommandFactory.Defend(fam);
+			case 2:
+			case 3:
+				return (BattleCommand)CommandFactory.SkillRandom(battle, fam)
+					?? (BattleCommand)CommandFactory.AttackRandom(battle, fam)
+					?? CommandFactory.Defend(fam);
+		}
+		
+		return CommandFactory.Defend(fam);
+	}
+	
+	private bool TrySummon(BattleManager battle, BattleSide side, out BattleCommand cmd)
+	{
+		cmd = null;
+		
+		if (!side.HasOpenSlot())
+		{
+			return false;
+		}
+		
+		int active = side.CountActiveFamiliars();
+		
+		if (active >= 2 && side.projector.currentEnergy < side.projector.maxEnergy * 0.4f)
+		{
+			return false;
+		}
+		
+		foreach (var fam in side.projector.ownedFamiliars)
+		{
+			if (side.IsFamiliarActive(fam))
+			{
+				continue;
+			}
+			
+			if (side.projector.currentEnergy < fam.energy)
+			{
+				continue;
+			}
+			
+			int slot = side.GetPreferredOpenSlot();
+			
+			cmd = CommandFactory.Summon(side.projector, side, fam, slot);
+			
+			return true;
+		}
+		
+		return false;
+	}
+}
+
 public class CommandFactory
 {
 	public static SummonCommand SummonRandom(BattleManager battle, BattleSide side)
@@ -2614,7 +2713,16 @@ public class CommandFactory
 		return cmd;
 	}
 	
-	//public static SummonCommand Summon(Projector proj, BattleSide side, RFamiliarInstance fam, int slot)
+	public static SummonCommand Summon(Projector proj, BattleSide side, RFamiliarInstance fam, int slotNum)
+	{
+		return new SummonCommand
+		{
+			sourceSide = side,
+			source = proj,
+			familiar = fam,
+			slot = slotNum
+		};
+	}
 	
 	//public static FocusCommand Focus(Projector proj)
 	
