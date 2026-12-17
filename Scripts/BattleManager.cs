@@ -2335,6 +2335,11 @@ public class BasicProjectorAI : IEncounterAI
 			return summon;
 		}
 		
+		if (TryHealOrDismiss(battle, side, out var support))
+		{
+			return support;
+		}
+		
 		return CommandFactory.Focus(side);
 	}
 	
@@ -2398,10 +2403,73 @@ public class BasicProjectorAI : IEncounterAI
 		
 		return false;
 	}
+	
+	private bool TryHealOrDismiss(BattleManager battle, BattleSide side, out BattleCommand cmd)
+	{
+		cmd = null;
+		
+		Godot.Collections.Array<FamiliarActor> famList = side.GetFamiliarList();
+		
+		if (famList.Count == 0 || side.projector == null)
+		{
+			return false;
+		}
+		
+		System.Collections.Generic.List<FamiliarActor> sorted = new(famList);
+		
+		sorted.Sort((a, b) =>
+		{
+			float ra = a.maxEnergy > 0 ? (float)a.currentEnergy / a.maxEnergy : 1f;
+			float rb = b.maxEnergy > 0 ? (float)b.currentEnergy / b.maxEnergy : 1f;
+			return ra.CompareTo(rb);
+		});
+		
+		Godot.Collections.Array<RSpellData> healSpells = new();
+		
+		foreach (var spl in side.projector.spells)
+		{
+			if (spl.healPower > 0)
+			{
+				healSpells.Add(spl);
+			}
+		}
+		
+		foreach (var fam in sorted)
+		{
+			if (fam.currentEnergy > fam.maxEnergy * 0.4f)
+			{
+				continue;
+			}
+			
+			if (healSpells.Count > 0)
+			{
+				cmd = CommandFactory.Spell(side.projector, side, fam, healSpells[0]);
+				
+				return true;
+			}
+			
+			cmd = CommandFactory.Dismiss(side.projector, side, fam);
+			
+			return true;
+		}
+		
+		return false;
+	}
 }
 
 public class CommandFactory
 {
+	public static SummonCommand Summon(Projector proj, BattleSide side, RFamiliarInstance fam, int slotNum)
+	{
+		return new SummonCommand
+		{
+			sourceSide = side,
+			source = proj,
+			familiar = fam,
+			slot = slotNum
+		};
+	}
+	
 	public static SummonCommand SummonRandom(BattleManager battle, BattleSide side)
 	{
 		if (side == null)
@@ -2466,6 +2534,16 @@ public class CommandFactory
 		return cmd;
 	}
 	
+	public static DismissCommand Dismiss(Projector proj, BattleSide side, FamiliarActor fam)
+	{
+		return new DismissCommand
+		{
+			source = proj,
+			sourceSide = side,
+			target = fam
+		};
+	}
+	
 	public static DismissCommand DismissRandom(BattleManager battle, BattleSide side)
 	{
 		if (side == null)
@@ -2495,6 +2573,20 @@ public class CommandFactory
 			source = projector,
 			target = familiars[roll]
 		};
+		
+		return cmd;
+	}
+	
+	public static SpellCommand Spell(Projector proj, BattleSide side, object targ, RSpellData spl)
+	{
+		SpellCommand cmd = new SpellCommand
+		{
+			source = proj,
+			sourceSide = side,
+			target = targ
+		};
+		
+		cmd.AssignSpell(spl);
 		
 		return cmd;
 	}
@@ -2712,19 +2804,6 @@ public class CommandFactory
 		
 		return cmd;
 	}
-	
-	public static SummonCommand Summon(Projector proj, BattleSide side, RFamiliarInstance fam, int slotNum)
-	{
-		return new SummonCommand
-		{
-			sourceSide = side,
-			source = proj,
-			familiar = fam,
-			slot = slotNum
-		};
-	}
-	
-	//public static FocusCommand Focus(Projector proj)
 	
 	public static object PickFriendlyTarget(BattleSide side)
 	{
