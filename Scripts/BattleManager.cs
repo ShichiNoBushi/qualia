@@ -29,6 +29,8 @@ public partial class BattleManager : Node
 	public SelectionPanel selectionPanel;
 	
 	public bool isProjectorEncounter;
+	public string aiKey;
+	public IEncounterAI enemyAI;
 	
 	public BattleState batState;
 	public CommandState comState;
@@ -252,6 +254,7 @@ public partial class BattleManager : Node
 		defeatedFamiliars = new();
 		
 		isProjectorEncounter = encounter.isProjectorEncounter;
+		aiKey = encounter.aiKey;
 		
 		playerSide = new(player);
 		
@@ -283,6 +286,19 @@ public partial class BattleManager : Node
 			}
 			
 			SpawnSpark();
+		}
+		
+		if (isProjectorEncounter && enemySide.projector != null)
+		{
+			enemyAI = aiKey switch
+			{
+				"basic" => new BasicProjectorAI(),
+				_ => new RandomProjectorAI()
+			};
+		}
+		else
+		{
+			enemyAI = new RandomWildAI();
 		}
 		
 		victoryEvent = encounter.victoryEvent;
@@ -1297,20 +1313,9 @@ public partial class BattleManager : Node
 	
 	public void AssignComCommands()
 	{
-		IEncounterAI ai;
-		
 		if (isProjectorEncounter && enemySide.projector != null)
 		{
-			ai = new RandomProjectorAI();
-		}
-		else
-		{
-			ai = new RandomWildAI();
-		}
-		
-		if (isProjectorEncounter && enemySide.projector != null)
-		{
-			BattleCommand pCmd = ai.PickProjectorAction(this, enemySide);
+			BattleCommand pCmd = enemyAI.PickProjectorAction(this, enemySide);
 			if (pCmd != null)
 			{
 				projectorCommands.Add(pCmd);
@@ -1319,7 +1324,7 @@ public partial class BattleManager : Node
 		
 		foreach (var fam in enemySide.GetFamiliarList())
 		{
-			BattleCommand fCmd = ai.PickFamiliarAction(this, fam);
+			BattleCommand fCmd = enemyAI.PickFamiliarAction(this, fam);
 			if (fCmd != null)
 			{
 				GD.Print($"AI add slot={fam.slot} {fam.name} -> {fCmd.GetType().Name}");
@@ -2443,7 +2448,12 @@ public class BasicProjectorAI : IEncounterAI
 		
 		healSpells.Sort((a, b) => b.healPower.CompareTo(a.healPower));
 		
-		RSpellData bestSpell = healSpells[0];
+		RSpellData bestSpell = null;
+		
+		if (healSpells.Count > 0)
+		{
+			bestSpell = healSpells[0];
+		}
 		
 		foreach (var fam in sorted)
 		{
@@ -2452,7 +2462,7 @@ public class BasicProjectorAI : IEncounterAI
 				continue;
 			}
 			
-			if (healSpells.Count > 0)
+			if (bestSpell != null)
 			{
 				cmd = CommandFactory.Spell(side.projector, side, fam, bestSpell);
 				

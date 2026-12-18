@@ -43,4 +43,5 @@ name = "Vs Random Projector"
 isProjectorEncounter = true
 enemyProjector = SubResource("Resource_rvt0w")
 familiarList = Array[ExtResource("3_mvsji")]([SubResource("Resource_uch5g"), SubResource("Resource_ujmlc"), SubResource("Resource_435ie"), SubResource("Resource_no230")])
+aiKey = "basic"
 metadata/_custom_type_script = "uid://ctnjg4mtw7rfj"
