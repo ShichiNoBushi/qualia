@@ -2340,6 +2340,11 @@ public class BasicProjectorAI : IEncounterAI
 			return support;
 		}
 		
+		if (TryAttack(battle, side, out var attack))
+		{
+			return attack;
+		}
+		
 		return CommandFactory.Focus(side);
 	}
 	
@@ -2408,9 +2413,11 @@ public class BasicProjectorAI : IEncounterAI
 	{
 		cmd = null;
 		
+		Projector proj = side.projector;
+		
 		Godot.Collections.Array<FamiliarActor> famList = side.GetFamiliarList();
 		
-		if (famList.Count == 0 || side.projector == null)
+		if (famList.Count == 0 || proj == null)
 		{
 			return false;
 		}
@@ -2424,15 +2431,19 @@ public class BasicProjectorAI : IEncounterAI
 			return ra.CompareTo(rb);
 		});
 		
-		Godot.Collections.Array<RSpellData> healSpells = new();
+		System.Collections.Generic.List<RSpellData> healSpells = new();
 		
-		foreach (var spl in side.projector.spells)
+		foreach (var spl in proj.spells)
 		{
-			if (spl.healPower > 0)
+			if (spl.healPower > 0 && proj.currentEnergy >= spl.cost)
 			{
 				healSpells.Add(spl);
 			}
 		}
+		
+		healSpells.Sort((a, b) => b.healPower.CompareTo(a.healPower));
+		
+		RSpellData bestSpell = healSpells[0];
 		
 		foreach (var fam in sorted)
 		{
@@ -2443,12 +2454,82 @@ public class BasicProjectorAI : IEncounterAI
 			
 			if (healSpells.Count > 0)
 			{
-				cmd = CommandFactory.Spell(side.projector, side, fam, healSpells[0]);
+				cmd = CommandFactory.Spell(side.projector, side, fam, bestSpell);
 				
 				return true;
 			}
 			
 			cmd = CommandFactory.Dismiss(side.projector, side, fam);
+			
+			return true;
+		}
+		
+		return false;
+	}
+	
+	private bool TryAttack(BattleManager battle, BattleSide side, out BattleCommand cmd)
+	{
+		cmd = null;
+		
+		Projector proj = side.projector;
+		
+		if (proj == null)
+		{
+			return false;
+		}
+		
+		if (proj.currentEnergy < proj.maxEnergy * 0.4f)
+		{
+			return false;
+		}
+		
+		BattleSide enemySide = side == battle.playerSide ? battle.enemySide : battle.playerSide;
+		
+		Godot.Collections.Array<FamiliarActor> targets = enemySide.GetFamiliarList();
+		
+		if (targets.Count == 0 && (enemySide.projector == null || enemySide.projector.currentEnergy <= 0))
+		{
+			return false;
+		}
+		
+		System.Collections.Generic.List<RSpellData> attackSpells = new();
+		
+		foreach (var spl in proj.spells)
+		{
+			if (spl.power > 0 && proj.currentEnergy >= spl.cost)
+			{
+				attackSpells.Add(spl);
+			}
+		}
+		
+		if (attackSpells.Count == 0)
+		{
+			return false;
+		}
+		
+		attackSpells.Sort((a, b) => b.power.CompareTo(a.power));
+		
+		RSpellData bestSpell = attackSpells[0];
+		
+		System.Collections.Generic.List<FamiliarActor> sorted = new(targets);
+		
+		if (targets.Count > 0)
+		{
+			sorted.Sort((a, b) =>
+			{
+				float ra = a.maxEnergy > 0 ? (float)a.currentEnergy / a.maxEnergy : 1f;
+				float rb = b.maxEnergy > 0 ? (float)b.currentEnergy / b.maxEnergy : 1f;
+				return ra.CompareTo(rb);
+			});
+			
+			cmd = CommandFactory.Spell(proj, side, sorted[0], bestSpell);
+			
+			return true;
+		}
+		
+		if (enemySide.projector != null && enemySide.projector.currentEnergy >= 0)
+		{
+			cmd = CommandFactory.Spell(proj, side, enemySide.projector, bestSpell);
 			
 			return true;
 		}
