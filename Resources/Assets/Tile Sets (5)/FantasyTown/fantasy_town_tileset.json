@@ -1,0 +1,791 @@
+{
+  "name": "Qualia Fantasy Town Tileset",
+  "tile_size": [
+    32,
+    32
+  ],
+  "style": "Magi-Nation (GBC) inspired full-color 3/4 top-down RPG pixel art, dark plum-charcoal outlines matching Qualia character sprites",
+  "godot4_setup": {
+    "engine_version_observed": "Godot 4.7 (config_version=5, Nearest default_texture_filter=0)",
+    "recommended_nodes": [
+      "GroundTileMap (TileMapLayer) \u2014 use town_terrain.png (z_index 0, no Y-sort)",
+      "ObjectsTileMap (TileMapLayer under YSort) \u2014 use town_buildings.png & town_props.png (y_sort_enabled=true)"
+    ],
+    "atlas_source_settings": {
+      "texture_region_size": [
+        32,
+        32
+      ],
+      "tile_size": [
+        32,
+        32
+      ],
+      "terrain_set_mode": "Match Corners and Sides (3x3 minimal): each transition set provides a 3x3 outer block + 2x2 inner corners (13 tiles) with exact 8px border continuity."
+    }
+  },
+  "sheets": {
+    "town_terrain.png": {
+      "size_px": [
+        512,
+        320
+      ],
+      "grid": [
+        16,
+        10
+      ],
+      "sections": {
+        "base_ground": {
+          "grass_variants": [
+            {
+              "col": 0,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "grass_plain"
+            },
+            {
+              "col": 1,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "grass_tufts"
+            },
+            {
+              "col": 2,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "grass_wildflowers"
+            },
+            {
+              "col": 3,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "grass_clover"
+            }
+          ],
+          "dirt_variants": [
+            {
+              "col": 4,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "dirt_plain"
+            },
+            {
+              "col": 5,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "dirt_pebbles"
+            },
+            {
+              "col": 6,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "dirt_scuffs"
+            }
+          ],
+          "cobble_variants": [
+            {
+              "col": 7,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "cobble_plain"
+            },
+            {
+              "col": 8,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "cobble_worn"
+            },
+            {
+              "col": 9,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "cobble_mossy"
+            }
+          ],
+          "water_frames": [
+            {
+              "col": 10,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "water_f0"
+            },
+            {
+              "col": 11,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "water_f1"
+            },
+            {
+              "col": 12,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "water_f2"
+            }
+          ],
+          "ground_overlays": [
+            {
+              "col": 13,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "overlay_wildflowers"
+            },
+            {
+              "col": 14,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "overlay_stepping_stones"
+            },
+            {
+              "col": 15,
+              "row": 0,
+              "w": 1,
+              "h": 1,
+              "name": "overlay_clover"
+            }
+          ]
+        },
+        "transitions_13tile_blocks": [
+          {
+            "name": "grass_to_dirt",
+            "outer_3x3": [
+              0,
+              1
+            ],
+            "inner_2x2": [
+              3,
+              1
+            ]
+          },
+          {
+            "name": "grass_to_cobble",
+            "outer_3x3": [
+              5,
+              1
+            ],
+            "inner_2x2": [
+              8,
+              1
+            ]
+          },
+          {
+            "name": "dirt_to_cobble",
+            "outer_3x3": [
+              10,
+              1
+            ],
+            "inner_2x2": [
+              13,
+              1
+            ]
+          },
+          {
+            "name": "grass_to_water",
+            "outer_3x3": [
+              0,
+              4
+            ],
+            "inner_2x2": [
+              3,
+              4
+            ]
+          }
+        ],
+        "bridges_and_water_decor": {
+          "h_bridge_single": {
+            "col": 5,
+            "row": 4,
+            "w": 3,
+            "h": 1
+          },
+          "h_bridge_wide": {
+            "col": 5,
+            "row": 5,
+            "w": 3,
+            "h": 2
+          },
+          "v_bridge_single": {
+            "col": 8,
+            "row": 4,
+            "w": 1,
+            "h": 3
+          },
+          "v_bridge_wide": {
+            "col": 9,
+            "row": 4,
+            "w": 2,
+            "h": 3
+          },
+          "water_overlays": [
+            {
+              "col": 11,
+              "row": 4,
+              "w": 1,
+              "h": 1,
+              "name": "lily_pads"
+            },
+            {
+              "col": 12,
+              "row": 4,
+              "w": 1,
+              "h": 1,
+              "name": "lotus"
+            },
+            {
+              "col": 13,
+              "row": 4,
+              "w": 1,
+              "h": 1,
+              "name": "reeds"
+            },
+            {
+              "col": 14,
+              "row": 4,
+              "w": 1,
+              "h": 1,
+              "name": "water_stones"
+            }
+          ]
+        },
+        "cliffs_walls_stairs": {
+          "earth_cliff": {
+            "col": 0,
+            "row": 7,
+            "w": 5,
+            "h": 3
+          },
+          "stone_retaining_wall": {
+            "col": 5,
+            "row": 7,
+            "w": 5,
+            "h": 3
+          },
+          "stone_stairs_3wide": {
+            "col": 10,
+            "row": 7,
+            "w": 3,
+            "h": 3
+          },
+          "stone_stairs_1wide": {
+            "col": 13,
+            "row": 7,
+            "w": 1,
+            "h": 3
+          },
+          "wood_steps_1wide": {
+            "col": 14,
+            "row": 7,
+            "w": 1,
+            "h": 3
+          },
+          "cliff_waterfall": {
+            "col": 15,
+            "row": 7,
+            "w": 1,
+            "h": 3
+          }
+        }
+      }
+    },
+    "town_buildings.png": {
+      "size_px": [
+        512,
+        320
+      ],
+      "grid": [
+        16,
+        10
+      ],
+      "sections": {
+        "roof_terracotta_kit": {
+          "col": 0,
+          "row": 0,
+          "w": 8,
+          "h": 3,
+          "notes": "Ridge L/M/R, Gables, Chimney (6,0), Dormer (7,0), Slope L/M/R, Eaves L/M/R"
+        },
+        "roof_slate_blue_kit": {
+          "col": 8,
+          "row": 0,
+          "w": 8,
+          "h": 3,
+          "notes": "Identical modular layout in slate-blue"
+        },
+        "wall_half_timber_plaster": {
+          "col": 0,
+          "row": 3,
+          "w": 8,
+          "h": 3,
+          "notes": "Row 3 upper under-eaves, Row 4 main body, Row 5 stone foundation base"
+        },
+        "wall_dressed_stone": {
+          "col": 8,
+          "row": 3,
+          "w": 8,
+          "h": 3,
+          "notes": "Row 3 cornice top, Row 4 stone courses, Row 5 heavy stone base"
+        },
+        "doors": [
+          {
+            "name": "cottage_door_closed",
+            "col": 0,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "name": "cottage_door_open",
+            "col": 1,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "name": "double_inn_door",
+            "col": 2,
+            "row": 6,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "name": "forge_arch_door_closed",
+            "col": 4,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "name": "forge_arch_door_open",
+            "col": 5,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "name": "compact_doors_32x32",
+            "col": 6,
+            "row": 6,
+            "w": 4,
+            "h": 1
+          },
+          {
+            "name": "doorsteps_and_mats",
+            "col": 6,
+            "row": 7,
+            "w": 4,
+            "h": 1
+          }
+        ],
+        "windows_and_wall_decor": [
+          {
+            "name": "windows_row6",
+            "col": 10,
+            "row": 6,
+            "w": 6,
+            "h": 1,
+            "items": [
+              "shutter_unlit",
+              "shutter_lit",
+              "flowerbox_unlit",
+              "flowerbox_lit",
+              "shopfront_lit",
+              "round_gable"
+            ]
+          },
+          {
+            "name": "wide_shop_window",
+            "col": 10,
+            "row": 7,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "name": "forge_arch_window",
+            "col": 12,
+            "row": 7,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "wall_lantern",
+            "col": 13,
+            "row": 7,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "climbing_ivy_top_bot",
+            "col": 14,
+            "row": 7,
+            "w": 2,
+            "h": 1
+          }
+        ],
+        "awnings_signs_accents": [
+          {
+            "name": "awning_red_cream",
+            "col": 0,
+            "row": 8,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "awning_teal_cream",
+            "col": 3,
+            "row": 8,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "awning_purple_gold",
+            "col": 6,
+            "row": 8,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "sign_inn_mug",
+            "col": 9,
+            "row": 8,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "sign_merchant_pouch",
+            "col": 10,
+            "row": 8,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "sign_forge_crystal",
+            "col": 11,
+            "row": 8,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "sign_blank_plaque",
+            "col": 12,
+            "row": 8,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "name": "balcony_railing",
+            "col": 13,
+            "row": 8,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "porch_posts",
+            "col": 0,
+            "row": 9,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "flowerboxes",
+            "col": 3,
+            "row": 9,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "firewood_stack",
+            "col": 6,
+            "row": 9,
+            "w": 2,
+            "h": 1
+          },
+          {
+            "name": "stone_forge_chimney",
+            "col": 8,
+            "row": 9,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "hanging_banners",
+            "col": 11,
+            "row": 9,
+            "w": 3,
+            "h": 1
+          },
+          {
+            "name": "shutter_and_weathervane",
+            "col": 14,
+            "row": 9,
+            "w": 2,
+            "h": 1
+          }
+        ]
+      }
+    },
+    "town_props.png": {
+      "size_px": [
+        512,
+        256
+      ],
+      "grid": [
+        16,
+        8
+      ],
+      "multi_tile_objects": [
+        {
+          "name": "broadleaf_tree",
+          "col": 0,
+          "row": 0,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "name": "evergreen_tree",
+          "col": 2,
+          "row": 0,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "name": "stone_fountain",
+          "col": 4,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "wishing_well",
+          "col": 6,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "market_stall_red",
+          "col": 8,
+          "row": 0,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "name": "gemsmith_crystal_workbench",
+          "col": 11,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "town_notice_board",
+          "col": 13,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "street_lamp_lit",
+          "col": 15,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "flowerbed_wide",
+          "col": 12,
+          "row": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "wooden_bench",
+          "col": 14,
+          "row": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "boulder_formation",
+          "col": 0,
+          "row": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "wooden_handcart",
+          "col": 2,
+          "row": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "crates_barrels_cluster",
+          "col": 4,
+          "row": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "stone_bench",
+          "col": 6,
+          "row": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "market_stall_teal",
+          "col": 8,
+          "row": 6,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "name": "crystal_monument",
+          "col": 11,
+          "row": 6,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "banner_pole",
+          "col": 13,
+          "row": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "street_lamp_unlit",
+          "col": 14,
+          "row": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "tall_directional_signpost",
+          "col": 15,
+          "row": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "modular_sets": {
+        "wooden_fence": {
+          "col": 0,
+          "row": 3,
+          "w": 13,
+          "h": 1
+        },
+        "low_stone_wall": {
+          "col": 0,
+          "row": 4,
+          "w": 13,
+          "h": 1
+        },
+        "trimmed_hedge": {
+          "col": 0,
+          "row": 5,
+          "w": 11,
+          "h": 1
+        }
+      },
+      "small_props_row2": [
+        {
+          "col": 4,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "signpost"
+        },
+        {
+          "col": 5,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "barrel"
+        },
+        {
+          "col": 6,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "twin_barrels"
+        },
+        {
+          "col": 7,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "crate"
+        },
+        {
+          "col": 8,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "apple_crate"
+        },
+        {
+          "col": 9,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "grain_sack"
+        },
+        {
+          "col": 10,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "boulder"
+        },
+        {
+          "col": 11,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "mossy_rock"
+        },
+        {
+          "col": 12,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "bush"
+        },
+        {
+          "col": 13,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "flowering_bush"
+        },
+        {
+          "col": 14,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "stump"
+        },
+        {
+          "col": 15,
+          "row": 2,
+          "w": 1,
+          "h": 1,
+          "name": "wild_crystal"
+        }
+      ]
+    }
+  }
+}
