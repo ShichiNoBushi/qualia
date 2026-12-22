@@ -1,0 +1,608 @@
+{
+  "name": "Qualia Fantasy Indoors Tileset",
+  "tile_size": [
+    32,
+    32
+  ],
+  "style": "Magi-Nation (GBC) inspired crisp pixel art matching Qualia Fantasy Town & character sprites (hard 0/255 alpha, plum-charcoal outlines, full-tile flush walls with no baked-in floor strips)",
+  "godot4_setup": {
+    "recommended_nodes": [
+      "FloorTileMap (TileMapLayer) \u2014 indoor_structure.png floors, rugs & wall-caps",
+      "WallTileMap (TileMapLayer) \u2014 indoor_structure.png interior walls, doors, windows & stairs",
+      "ObjectsTileMap (TileMapLayer under YSort) \u2014 indoor_home_inn.png & indoor_shop_workshop.png furniture/props (y_sort_enabled=true)"
+    ],
+    "atlas_source_settings": {
+      "texture_region_size": [
+        32,
+        32
+      ],
+      "tile_size": [
+        32,
+        32
+      ]
+    }
+  },
+  "sheets": {
+    "indoor_structure.png": {
+      "size_px": [
+        512,
+        320
+      ],
+      "grid": [
+        16,
+        10
+      ],
+      "sections": {
+        "floors_row0": {
+          "honey_oak_planks": {
+            "col": 0,
+            "row": 0,
+            "w": 3,
+            "h": 1
+          },
+          "walnut_floorboards": {
+            "col": 3,
+            "row": 0,
+            "w": 3,
+            "h": 1
+          },
+          "stone_flagstones": {
+            "col": 6,
+            "row": 0,
+            "w": 3,
+            "h": 1
+          },
+          "checkerboard_kitchen": {
+            "col": 9,
+            "row": 0,
+            "w": 3,
+            "h": 1,
+            "variants": [
+              "cream_terracotta",
+              "cream_sage",
+              "cream_tan"
+            ]
+          },
+          "dividers_and_mats": {
+            "col": 12,
+            "row": 0,
+            "w": 4,
+            "h": 1,
+            "items": [
+              "divider_h",
+              "divider_v",
+              "doormat",
+              "exit_mat_red"
+            ]
+          }
+        },
+        "rugs_and_wall_caps_rows1_3": {
+          "rug_crimson_gold_3x3": {
+            "col": 0,
+            "row": 1,
+            "w": 3,
+            "h": 3
+          },
+          "rug_teal_cream_3x3": {
+            "col": 3,
+            "row": 1,
+            "w": 3,
+            "h": 3
+          },
+          "wide_doormat": {
+            "col": 6,
+            "row": 1,
+            "w": 2,
+            "h": 1
+          },
+          "runner_rugs": {
+            "col": 6,
+            "row": 2,
+            "w": 2,
+            "h": 2
+          },
+          "wall_cap_timber_3x3": {
+            "col": 8,
+            "row": 1,
+            "w": 3,
+            "h": 3
+          },
+          "wall_cap_stone_3x3": {
+            "col": 11,
+            "row": 1,
+            "w": 3,
+            "h": 3
+          },
+          "wall_cap_inner_corners_2x2": {
+            "col": 14,
+            "row": 1,
+            "w": 2,
+            "h": 2
+          },
+          "wall_cap_exit_endcaps": {
+            "col": 14,
+            "row": 3,
+            "w": 2,
+            "h": 1
+          }
+        },
+        "interior_walls_rows4_5": {
+          "plaster_and_timber": {
+            "col": 0,
+            "row": 4,
+            "w": 5,
+            "h": 2,
+            "notes": "100% opaque full 32x32 flush, no floor strips"
+          },
+          "inn_wood_wainscoting": {
+            "col": 5,
+            "row": 4,
+            "w": 5,
+            "h": 2,
+            "notes": "100% opaque full 32x32 flush, no floor strips"
+          },
+          "dressed_stone_masonry": {
+            "col": 10,
+            "row": 4,
+            "w": 5,
+            "h": 2,
+            "notes": "100% opaque full 32x32 flush, no floor strips"
+          },
+          "support_column": {
+            "col": 15,
+            "row": 4,
+            "w": 1,
+            "h": 2
+          }
+        },
+        "doors_windows_stairs_rows6_9": {
+          "wood_door_closed": {
+            "col": 0,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          "wood_door_open": {
+            "col": 1,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          "stone_arch_open": {
+            "col": 2,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          "stone_arch_closed": {
+            "col": 3,
+            "row": 6,
+            "w": 1,
+            "h": 2
+          },
+          "double_inn_door": {
+            "col": 4,
+            "row": 6,
+            "w": 2,
+            "h": 2
+          },
+          "daylight_windows_row6": {
+            "col": 6,
+            "row": 6,
+            "w": 6,
+            "h": 1,
+            "items": [
+              "curtain_red",
+              "curtain_teal",
+              "tavern",
+              "wide_L",
+              "wide_R",
+              "stone_arch"
+            ]
+          },
+          "exit_thresholds_row7": {
+            "col": 6,
+            "row": 7,
+            "w": 5,
+            "h": 1,
+            "items": [
+              "oak_exit",
+              "walnut_exit",
+              "stone_exit",
+              "red_rug_exit",
+              "teal_rug_exit"
+            ]
+          },
+          "trapdoors_and_ladder": [
+            {
+              "col": 11,
+              "row": 7,
+              "w": 1,
+              "h": 1,
+              "name": "trapdoor_closed"
+            },
+            {
+              "col": 12,
+              "row": 6,
+              "w": 1,
+              "h": 1,
+              "name": "trapdoor_open"
+            },
+            {
+              "col": 12,
+              "row": 7,
+              "w": 1,
+              "h": 1,
+              "name": "wall_ladder"
+            }
+          ],
+          "overhead_beams_and_shadows": {
+            "col": 13,
+            "row": 6,
+            "w": 3,
+            "h": 2
+          },
+          "stairs_wood_up_2x2": {
+            "col": 0,
+            "row": 8,
+            "w": 2,
+            "h": 2
+          },
+          "stairs_wood_down_2x2": {
+            "col": 2,
+            "row": 8,
+            "w": 2,
+            "h": 2
+          },
+          "stairs_stone_up_2x2": {
+            "col": 4,
+            "row": 8,
+            "w": 2,
+            "h": 2
+          },
+          "stairs_stone_down_2x2": {
+            "col": 6,
+            "row": 8,
+            "w": 2,
+            "h": 2
+          },
+          "stairs_1wide_wood_and_stone": {
+            "col": 8,
+            "row": 8,
+            "w": 4,
+            "h": 2
+          },
+          "stairs_sideways_wood_and_stone": {
+            "col": 12,
+            "row": 8,
+            "w": 4,
+            "h": 2
+          }
+        }
+      }
+    },
+    "indoor_home_inn.png": {
+      "size_px": [
+        512,
+        192
+      ],
+      "grid": [
+        16,
+        6
+      ],
+      "multi_tile_objects": [
+        {
+          "name": "single_bed_red",
+          "col": 0,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "single_bed_blue",
+          "col": 1,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "double_bed_crimson",
+          "col": 2,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "stone_fireplace_lit",
+          "col": 4,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "kitchen_hearth_cauldron",
+          "col": 6,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "kitchen_cupboard",
+          "col": 8,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "bookshelf_narrow",
+          "col": 10,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "bookshelf_wide",
+          "col": 11,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "wardrobe",
+          "col": 13,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "grandfather_clock",
+          "col": 14,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "tall_indoor_plant",
+          "col": 15,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "wide_dining_table",
+          "col": 0,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "double_keg_rack",
+          "col": 14,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "large_square_table",
+          "col": 0,
+          "row": 4,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "crimson_sofa",
+          "col": 2,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "framed_landscape_painting",
+          "col": 4,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "mounted_tapestry",
+          "col": 7,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "modular_sets": {
+        "bar_and_reception_counter": {
+          "col": 0,
+          "row": 2,
+          "w": 16,
+          "h": 1
+        },
+        "banquet_table_L_M_R": {
+          "col": 2,
+          "row": 3,
+          "w": 3,
+          "h": 1
+        },
+        "seating_and_small_tables": {
+          "col": 5,
+          "row": 3,
+          "w": 9,
+          "h": 1
+        },
+        "tabletop_overlays": {
+          "col": 4,
+          "row": 5,
+          "w": 12,
+          "h": 1
+        }
+      }
+    },
+    "indoor_shop_workshop.png": {
+      "size_px": [
+        512,
+        160
+      ],
+      "grid": [
+        16,
+        5
+      ],
+      "multi_tile_objects": [
+        {
+          "name": "potion_alchemy_shelf",
+          "col": 0,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "general_goods_shelf",
+          "col": 2,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "narrow_shop_shelf",
+          "col": 4,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "weapon_rack",
+          "col": 5,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "armor_stand",
+          "col": 6,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "fabric_bolts_rack",
+          "col": 7,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "crystal_forge_furnace",
+          "col": 8,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "jeweler_crystal_workbench",
+          "col": 10,
+          "row": 0,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "name": "crystal_pedestal_violet",
+          "col": 12,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "crystal_pedestal_teal",
+          "col": 13,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "crystal_pedestal_amber",
+          "col": 14,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "crystal_brazier_lamp",
+          "col": 15,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "name": "produce_display_bin",
+          "col": 14,
+          "row": 2,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "mineral_sorting_bins",
+          "col": 4,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "wall_tool_rack",
+          "col": 6,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "blueprint_drafting_desk",
+          "col": 8,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "craftsman_worktable",
+          "col": 10,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "alchemy_enchanting_table",
+          "col": 12,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "stacked_lumber",
+          "col": 0,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "name": "crates_and_barrels_cluster",
+          "col": 2,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "modular_sets": {
+        "glass_display_cases_and_merchant_props": {
+          "col": 0,
+          "row": 2,
+          "w": 14,
+          "h": 1
+        },
+        "forge_tools_and_workshop_props": {
+          "col": 0,
+          "row": 3,
+          "w": 16,
+          "h": 2
+        }
+      }
+    }
+  }
+}
