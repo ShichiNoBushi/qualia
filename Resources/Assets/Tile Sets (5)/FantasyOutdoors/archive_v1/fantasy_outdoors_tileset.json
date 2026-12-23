@@ -1,0 +1,862 @@
+{
+  "name": "Qualia Fantasy Outdoors Tileset",
+  "tile_size": [
+    32,
+    32
+  ],
+  "style": "Magi-Nation (GBC) inspired crisp pixel art, plum-charcoal outlines RGB(38,27,42), hard 0/255 alpha; shares the Fantasy Town meadow grass, dirt and water palette",
+  "godot4_setup": {
+    "engine_version_observed": "Godot 4.7 (config_version=5, Nearest default_texture_filter=0)",
+    "recommended_nodes": [
+      "GroundTileMap (TileMapLayer) - ground, grass patches, wheat, shores, lake water, rivers",
+      "YSort/ObjectsTileMap (TileMapLayer, y_sort_enabled) - trees, props, fences, bridges, piers, tall-grass foreground overlay"
+    ],
+    "atlas_source_settings": {
+      "texture_region_size": [
+        32,
+        32
+      ],
+      "tile_size": [
+        32,
+        32
+      ]
+    },
+    "animation": "Lake frames are laid out as 3 adjacent columns; set animation frames horizontally in the atlas."
+  },
+  "set13_convention": {
+    "meaning": "13-tile blob set: the FEATURE terrain is the inside of the patch; surrounding base terrain is outside.",
+    "outer_3x3_layout": "TL T TR / L C R / BL B BR",
+    "inner_2x2_layout": "iTL iTR / iBL iBR (directly right of the 3x3)",
+    "godot_terrain": "Match Corners and Sides"
+  },
+  "sheets": {
+    "outdoor_grass_fields.png": {
+      "size_px": [
+        512,
+        352
+      ],
+      "grid": [
+        16,
+        11
+      ],
+      "base_ground": {
+        "short_meadow_grass": [
+          {
+            "col": 0,
+            "row": 0,
+            "name": "grass_plain (identical to town_terrain)"
+          },
+          {
+            "col": 1,
+            "row": 0,
+            "name": "grass_tufts"
+          },
+          {
+            "col": 2,
+            "row": 0,
+            "name": "grass_wildflowers"
+          },
+          {
+            "col": 3,
+            "row": 0,
+            "name": "grass_clover"
+          }
+        ],
+        "forest_moss_floor": [
+          {
+            "col": 4,
+            "row": 0
+          },
+          {
+            "col": 5,
+            "row": 0
+          },
+          {
+            "col": 6,
+            "row": 0
+          }
+        ],
+        "harvested_stubble": [
+          {
+            "col": 7,
+            "row": 0
+          },
+          {
+            "col": 8,
+            "row": 0
+          }
+        ],
+        "tilled_soil": [
+          {
+            "col": 9,
+            "row": 0
+          },
+          {
+            "col": 10,
+            "row": 0
+          },
+          {
+            "col": 11,
+            "row": 0
+          }
+        ]
+      },
+      "sets_13": [
+        {
+          "name": "moss_over_short_grass (feature = moss)",
+          "outer_3x3": [
+            0,
+            1
+          ],
+          "inner_2x2": [
+            3,
+            1
+          ]
+        },
+        {
+          "name": "soil_over_short_grass (feature = tilled soil)",
+          "outer_3x3": [
+            5,
+            1
+          ],
+          "inner_2x2": [
+            8,
+            1
+          ]
+        },
+        {
+          "name": "medium_wild_grass_patch (feature = medium grass over short grass)",
+          "outer_3x3": [
+            10,
+            1
+          ],
+          "inner_2x2": [
+            13,
+            1
+          ]
+        },
+        {
+          "name": "tall_encounter_grass_patch (feature = tall grass)",
+          "outer_3x3": [
+            0,
+            4
+          ],
+          "inner_2x2": [
+            3,
+            4
+          ]
+        },
+        {
+          "name": "golden_wheat_field (feature = wheat)",
+          "outer_3x3": [
+            5,
+            4
+          ],
+          "inner_2x2": [
+            8,
+            4
+          ]
+        }
+      ],
+      "center_variants": {
+        "medium": [
+          [
+            10,
+            4
+          ],
+          [
+            11,
+            4
+          ]
+        ],
+        "tall": [
+          [
+            12,
+            4
+          ],
+          [
+            13,
+            4
+          ]
+        ],
+        "wheat": [
+          [
+            14,
+            4
+          ],
+          [
+            15,
+            4
+          ]
+        ]
+      },
+      "tall_grass_foreground_overlay": {
+        "col": 10,
+        "row": 5,
+        "note": "transparent blade tufts; draw above characters for waist-deep wading"
+      },
+      "wheat_bottom_stem_soil_edges": {
+        "BL": [
+          2,
+          9
+        ],
+        "B": [
+          3,
+          9
+        ],
+        "BR": [
+          4,
+          9
+        ],
+        "B_over_tilled_soil": [
+          5,
+          9
+        ],
+        "note": "drop-in replacements for the wheat set's BL/B/BR when a stem-and-soil front edge is wanted"
+      },
+      "props": {
+        "scarecrow_32x64": {
+          "col": 15,
+          "row": 0,
+          "w": 1,
+          "h": 2
+        },
+        "hay_round": [
+          10,
+          6
+        ],
+        "hay_square": [
+          11,
+          6
+        ],
+        "hay_stack_64x32": {
+          "col": 12,
+          "row": 6,
+          "w": 2,
+          "h": 1
+        },
+        "pumpkin_row": [
+          14,
+          6
+        ],
+        "turnip_row": [
+          15,
+          6
+        ],
+        "split_rail_fence": {
+          "post": [
+            0,
+            7
+          ],
+          "H_left_end": [
+            1,
+            7
+          ],
+          "H_mid": [
+            2,
+            7
+          ],
+          "H_right_end": [
+            3,
+            7
+          ],
+          "V_top_end": [
+            4,
+            7
+          ],
+          "V_mid": [
+            5,
+            7
+          ],
+          "V_bottom_end": [
+            6,
+            7
+          ],
+          "corner_TL": [
+            7,
+            7
+          ],
+          "corner_TR": [
+            8,
+            7
+          ],
+          "corner_BL": [
+            9,
+            7
+          ],
+          "corner_BR": [
+            10,
+            7
+          ],
+          "gate_closed": [
+            11,
+            7
+          ],
+          "gate_open": [
+            12,
+            7
+          ]
+        },
+        "grain_cart_64x32": {
+          "col": 13,
+          "row": 7,
+          "w": 2,
+          "h": 1
+        },
+        "watering_trough_64x32": {
+          "col": 0,
+          "row": 8,
+          "w": 2,
+          "h": 1
+        }
+      }
+    },
+    "outdoor_forest.png": {
+      "size_px": [
+        512,
+        352
+      ],
+      "grid": [
+        16,
+        11
+      ],
+      "broadleaf_dense_canopy_13": {
+        "outer_3x3": [
+          0,
+          0
+        ],
+        "inner_2x2": [
+          3,
+          0
+        ],
+        "notes": "Top edges have transparent background above rounded treetop silhouettes; bottom edges (BL/B/BR) show trunks and mossy roots under the overhang; side edges are layered foliage walls. Inner corners iTL/iTR/iBL/iBR are named by the corner of the tile where the clearing cuts in."
+      },
+      "broadleaf_interior_variants": [
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "pine_dense_canopy_13": {
+        "outer_3x3": [
+          7,
+          0
+        ],
+        "inner_2x2": [
+          10,
+          0
+        ]
+      },
+      "pine_interior_variants": [
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ]
+      ],
+      "trees": {
+        "ancient_elder_oak_96x96": {
+          "col": 0,
+          "row": 3,
+          "w": 3,
+          "h": 3
+        },
+        "broadleaf_64x96": {
+          "col": 3,
+          "row": 3,
+          "w": 2,
+          "h": 3
+        },
+        "pine_64x96": {
+          "col": 5,
+          "row": 3,
+          "w": 2,
+          "h": 3
+        },
+        "golden_birch_64x96": {
+          "col": 7,
+          "row": 3,
+          "w": 2,
+          "h": 3
+        }
+      },
+      "props": {
+        "fallen_log_h_64x32": {
+          "col": 9,
+          "row": 3,
+          "w": 2,
+          "h": 1
+        },
+        "fallen_log_v_32x64": {
+          "col": 11,
+          "row": 3,
+          "w": 1,
+          "h": 2
+        },
+        "stump_plain": [
+          12,
+          3
+        ],
+        "stump_hollow": [
+          13,
+          3
+        ],
+        "ferns": [
+          14,
+          3
+        ],
+        "mushrooms_red_cap": [
+          15,
+          3
+        ],
+        "mushrooms_glowing_teal": [
+          9,
+          4
+        ],
+        "berry_bush": [
+          10,
+          4
+        ],
+        "mossy_boulder_32": [
+          12,
+          4
+        ],
+        "mossy_boulders_64x32": {
+          "col": 13,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        "brambles": [
+          15,
+          4
+        ],
+        "trail_signpost": [
+          9,
+          5
+        ],
+        "mossy_boulder_32_alt": [
+          10,
+          5
+        ]
+      },
+      "forest_cliff_ledge": {
+        "layout": "columns L/M/R = cols 0/1/2; rows top/face/base = rows 6/7/8",
+        "col": 0,
+        "row": 6,
+        "w": 3,
+        "h": 3
+      }
+    },
+    "outdoor_waterways.png": {
+      "size_px": [
+        512,
+        512
+      ],
+      "grid": [
+        16,
+        16
+      ],
+      "base": {
+        "deep_lake_frames": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "shallow_shore_water_frames": [
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "sand": [
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "short_grass_reference": [
+          9,
+          0
+        ],
+        "rocky_mossy_shore": [
+          10,
+          0
+        ]
+      },
+      "sets_13": [
+        {
+          "name": "deep_over_shallow (feature = deep lake)",
+          "outer_3x3": [
+            0,
+            1
+          ],
+          "inner_2x2": [
+            3,
+            1
+          ]
+        },
+        {
+          "name": "grass_lake_shoreline (feature = lake water)",
+          "outer_3x3": [
+            5,
+            1
+          ],
+          "inner_2x2": [
+            8,
+            1
+          ]
+        },
+        {
+          "name": "sand_lake_shoreline (feature = lake water)",
+          "outer_3x3": [
+            11,
+            1
+          ],
+          "inner_2x2": [
+            14,
+            1
+          ]
+        },
+        {
+          "name": "grass_sand (feature = sand)",
+          "outer_3x3": [
+            0,
+            4
+          ],
+          "inner_2x2": [
+            3,
+            4
+          ]
+        },
+        {
+          "name": "rocky_shore_lake (feature = lake water)",
+          "outer_3x3": [
+            5,
+            4
+          ],
+          "inner_2x2": [
+            8,
+            4
+          ]
+        }
+      ],
+      "waterfall_1wide": {
+        "crest": [
+          11,
+          0
+        ],
+        "fall": [
+          12,
+          0
+        ],
+        "splash_basin": [
+          13,
+          0
+        ]
+      },
+      "waterfall_2wide": {
+        "crest": {
+          "col": 10,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        "fall": {
+          "col": 12,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        },
+        "splash_basin": {
+          "col": 14,
+          "row": 4,
+          "w": 2,
+          "h": 1
+        }
+      },
+      "pier": {
+        "H_shore_anchor": [
+          10,
+          6
+        ],
+        "H_planks": [
+          11,
+          6
+        ],
+        "H_end_mooring": [
+          12,
+          6
+        ],
+        "V_shore_anchor": [
+          13,
+          6
+        ],
+        "V_planks": [
+          14,
+          6
+        ],
+        "V_end_mooring": [
+          15,
+          6
+        ]
+      },
+      "stream_1tile": {
+        "row": 7,
+        "H": [
+          0,
+          7
+        ],
+        "V": [
+          1,
+          7
+        ],
+        "bend_LT": [
+          2,
+          7
+        ],
+        "bend_TR": [
+          3,
+          7
+        ],
+        "bend_LB": [
+          4,
+          7
+        ],
+        "bend_RB": [
+          5,
+          7
+        ],
+        "T_opens_N_E_W": [
+          6,
+          7
+        ],
+        "T_opens_S_E_W": [
+          7,
+          7
+        ],
+        "T_opens_E_N_S": [
+          8,
+          7
+        ],
+        "T_opens_W_N_S": [
+          9,
+          7
+        ],
+        "cross": [
+          10,
+          7
+        ],
+        "rapids_H": [
+          11,
+          7
+        ],
+        "rapids_V": [
+          12,
+          7
+        ],
+        "mouth_to_lake_N": [
+          13,
+          7
+        ],
+        "mouth_E": [
+          14,
+          7
+        ],
+        "mouth_S": [
+          15,
+          7
+        ],
+        "mouth_W": [
+          10,
+          13
+        ],
+        "bend_naming": "bend_XY = channel opens to sides X and Y (L/R/T/B)"
+      },
+      "river_2wide_blocks_2x2": {
+        "rows_8_9": {
+          "H": [
+            0,
+            8
+          ],
+          "V": [
+            2,
+            8
+          ],
+          "bend_LT": [
+            4,
+            8
+          ],
+          "bend_TR": [
+            6,
+            8
+          ],
+          "bend_LB": [
+            8,
+            8
+          ],
+          "bend_RB": [
+            10,
+            8
+          ]
+        },
+        "rows_10_11": {
+          "T_N": [
+            0,
+            10
+          ],
+          "T_S": [
+            2,
+            10
+          ],
+          "T_E": [
+            4,
+            10
+          ],
+          "T_W": [
+            6,
+            10
+          ],
+          "mouth_N": [
+            8,
+            10
+          ],
+          "mouth_S": [
+            10,
+            10
+          ],
+          "rapids_H": [
+            12,
+            10
+          ],
+          "rapids_V": [
+            14,
+            10
+          ]
+        },
+        "rows_13_14": {
+          "mouth_E": [
+            4,
+            13
+          ],
+          "mouth_W": [
+            6,
+            13
+          ]
+        }
+      },
+      "bridge_and_props": {
+        "bridge_H": {
+          "L": [
+            0,
+            12
+          ],
+          "M": [
+            1,
+            12
+          ],
+          "R": [
+            2,
+            12
+          ]
+        },
+        "bridge_V": {
+          "T": [
+            3,
+            12
+          ],
+          "M": [
+            3,
+            13
+          ],
+          "B": [
+            3,
+            14
+          ]
+        },
+        "stepping_ford_H": [
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "stepping_ford_V": [
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "cattails_reeds": [
+          8,
+          12
+        ],
+        "reeds": [
+          9,
+          12
+        ],
+        "lily_pads": [
+          10,
+          12
+        ],
+        "lotus": [
+          11,
+          12
+        ],
+        "driftwood": [
+          12,
+          12
+        ],
+        "river_boulder": [
+          13,
+          12
+        ],
+        "rowboat_64x32": {
+          "col": 14,
+          "row": 12,
+          "w": 2,
+          "h": 1
+        }
+      }
+    }
+  }
+}
