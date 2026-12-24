@@ -1,0 +1,1193 @@
+{
+  "name": "Qualia standalone object sprites",
+  "tile_unit": [
+    32,
+    32
+  ],
+  "style": "Magi-Nation (GBC) inspired full-color pixel art, outline RGB(38,27,42), hard 0/255 alpha",
+  "anchor_note": "Grounded objects sit with their base near the bottom-center of the image (about 2-4 px above the bottom edge, like the character feet anchor at y~58 of 64). Set the Sprite2D/AnimatedSprite2D so the node origin is at bottom-center for Y-sorting, e.g. for a 32x32 sprite centered=true with offset (0,-14) puts the origin near y=30; hovering sparks are centered in their frame.",
+  "files": [
+    {
+      "path": "signs/sign_wood.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Classic wooden post sign."
+    },
+    {
+      "path": "signs/sign_directional.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        1,
+        3,
+        32,
+        31
+      ],
+      "note": "Two-way arrow signpost."
+    },
+    {
+      "path": "signs/sign_stone_milepost.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        8,
+        4,
+        24,
+        31
+      ],
+      "note": "Carved roadside stone marker."
+    },
+    {
+      "path": "signs/notice_board.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        5,
+        62,
+        63
+      ],
+      "note": "Town bulletin board with pinned notices (matches town_props notice board style)."
+    },
+    {
+      "path": "signs/mailbox.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        5,
+        4,
+        32,
+        31
+      ],
+      "note": "Cottage mailbox with red flag."
+    },
+    {
+      "path": "signs/sign_board_metal.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_1.png (metal board), plain."
+    },
+    {
+      "path": "signs/sign_board_metal_notice.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_2.png (metal board with posted notice)."
+    },
+    {
+      "path": "signs/sign_board_wood.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_3.png (wood board), plain."
+    },
+    {
+      "path": "signs/sign_board_wood_notice.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_4.png (wood board with posted notice)."
+    },
+    {
+      "path": "signs/sign_board_slate.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_5.png (slate board), plain."
+    },
+    {
+      "path": "signs/sign_board_slate_notice.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_6.png (slate board with posted notice)."
+    },
+    {
+      "path": "signs/sign_board_amber.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_7.png (amber board), plain."
+    },
+    {
+      "path": "signs/sign_board_amber_notice.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "signs",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        4,
+        29,
+        31
+      ],
+      "note": "Redraw of project placeholder sign_8.png (amber board with posted notice)."
+    },
+    {
+      "path": "chests_loot/chest_wood_closed.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "closed",
+      "animation_group": "chest_wood",
+      "content_bbox": [
+        3,
+        4,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'closed'."
+    },
+    {
+      "path": "chests_loot/chest_wood_open.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "opened",
+      "animation_group": "chest_wood",
+      "content_bbox": [
+        3,
+        0,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'opened'."
+    },
+    {
+      "path": "chests_loot/chest_ornate_closed.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "closed",
+      "animation_group": "chest_ornate",
+      "content_bbox": [
+        3,
+        4,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'closed'."
+    },
+    {
+      "path": "chests_loot/chest_ornate_open.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "opened",
+      "animation_group": "chest_ornate",
+      "content_bbox": [
+        3,
+        0,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'opened'."
+    },
+    {
+      "path": "chests_loot/chest_crystal_closed.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "closed",
+      "animation_group": "chest_crystal",
+      "content_bbox": [
+        3,
+        4,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'closed'."
+    },
+    {
+      "path": "chests_loot/chest_crystal_open.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": "opened",
+      "animation_group": "chest_crystal",
+      "content_bbox": [
+        3,
+        0,
+        29,
+        30
+      ],
+      "note": "Drop-in for chest.tscn animation 'opened'."
+    },
+    {
+      "path": "chests_loot/loot_pouch.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        6,
+        7,
+        26,
+        29
+      ],
+      "note": ""
+    },
+    {
+      "path": "chests_loot/coin_bag.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        5,
+        3,
+        27,
+        29
+      ],
+      "note": ""
+    },
+    {
+      "path": "chests_loot/key_gold.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        3,
+        28,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "chests_loot/potion_red.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        6,
+        3,
+        26,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "chests_loot/potion_blue.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "chests_loot",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        6,
+        3,
+        26,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/pot_clay.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "intact",
+      "animation_group": "pot_clay",
+      "content_bbox": [
+        5,
+        4,
+        27,
+        29
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/pot_clay_broken.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "broken",
+      "animation_group": "pot_clay",
+      "content_bbox": [
+        3,
+        13,
+        31,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/barrel_wood.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "intact",
+      "animation_group": "barrel_wood",
+      "content_bbox": [
+        4,
+        2,
+        28,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/barrel_wood_broken.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "broken",
+      "animation_group": "barrel_wood",
+      "content_bbox": [
+        3,
+        13,
+        30,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/crate_wood.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "intact",
+      "animation_group": "crate_wood",
+      "content_bbox": [
+        4,
+        6,
+        28,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/crate_wood_broken.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": "broken",
+      "animation_group": "crate_wood",
+      "content_bbox": [
+        2,
+        11,
+        30,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/grain_sack.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        5,
+        4,
+        27,
+        29
+      ],
+      "note": ""
+    },
+    {
+      "path": "containers/pushable_boulder.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "containers",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        7,
+        29,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/lever_off.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "off",
+      "animation_group": "lever",
+      "content_bbox": [
+        4,
+        2,
+        27,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/lever_on.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "on",
+      "animation_group": "lever",
+      "content_bbox": [
+        5,
+        2,
+        28,
+        30
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/pressure_plate_up.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "up",
+      "animation_group": "pressure_plate",
+      "content_bbox": [
+        2,
+        5,
+        30,
+        28
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/pressure_plate_down.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "down",
+      "animation_group": "pressure_plate",
+      "content_bbox": [
+        2,
+        5,
+        30,
+        28
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/crystal_switch_off.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "off",
+      "animation_group": "crystal_switch",
+      "content_bbox": [
+        4,
+        3,
+        28,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/crystal_switch_on.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "on",
+      "animation_group": "crystal_switch",
+      "content_bbox": [
+        3,
+        0,
+        30,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/door_wood_closed.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "closed",
+      "animation_group": "door_wood",
+      "content_bbox": [
+        1,
+        1,
+        31,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/door_wood_open.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "open",
+      "animation_group": "door_wood",
+      "content_bbox": [
+        1,
+        1,
+        31,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/gate_fence_closed.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "closed",
+      "animation_group": "gate_fence",
+      "content_bbox": [
+        0,
+        6,
+        32,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/gate_fence_open.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "mechanisms_doors",
+      "state": "open",
+      "animation_group": "gate_fence",
+      "content_bbox": [
+        0,
+        6,
+        32,
+        32
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/gate_iron_closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "closed",
+      "animation_group": "gate_iron",
+      "content_bbox": [
+        0,
+        3,
+        64,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "mechanisms_doors/gate_iron_open.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "mechanisms_doors",
+      "state": "open",
+      "animation_group": "gate_iron",
+      "content_bbox": [
+        0,
+        3,
+        64,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/campfire_unlit.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "lights_shrines",
+      "state": "unlit",
+      "animation_group": null,
+      "content_bbox": [
+        1,
+        19,
+        30,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/campfire_lit_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "lights_shrines",
+      "state": "lit_1",
+      "animation_group": "campfire_lit",
+      "content_bbox": [
+        1,
+        6,
+        30,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/campfire_lit_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "lights_shrines",
+      "state": "lit_2",
+      "animation_group": "campfire_lit",
+      "content_bbox": [
+        1,
+        4,
+        30,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/campfire_lit_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "lights_shrines",
+      "state": "lit_3",
+      "animation_group": "campfire_lit",
+      "content_bbox": [
+        1,
+        7,
+        30,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/brazier_unlit.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": "unlit",
+      "animation_group": null,
+      "content_bbox": [
+        3,
+        28,
+        29,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/brazier_lit_1.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": "lit_1",
+      "animation_group": "brazier_lit",
+      "content_bbox": [
+        3,
+        7,
+        29,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/brazier_lit_2.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": "lit_2",
+      "animation_group": "brazier_lit",
+      "content_bbox": [
+        3,
+        4,
+        29,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/lamp_post_unlit.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": "unlit",
+      "animation_group": "lamp_post",
+      "content_bbox": [
+        9,
+        4,
+        23,
+        62
+      ],
+      "note": "Matches town_props lamp post."
+    },
+    {
+      "path": "lights_shrines/lamp_post_lit.png",
+      "size": [
+        32,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": "lit",
+      "animation_group": "lamp_post",
+      "content_bbox": [
+        9,
+        4,
+        23,
+        62
+      ],
+      "note": "Matches town_props lamp post."
+    },
+    {
+      "path": "lights_shrines/shrine_healing.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        6,
+        3,
+        58,
+        63
+      ],
+      "note": ""
+    },
+    {
+      "path": "lights_shrines/well_stone.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "lights_shrines",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        7,
+        3,
+        58,
+        63
+      ],
+      "note": "Matches town_props wishing well."
+    },
+    {
+      "path": "crystals_wild/qualia_crystal_violet.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        4,
+        5,
+        28,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "crystals_wild/qualia_crystal_teal.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        4,
+        5,
+        28,
+        31
+      ],
+      "note": ""
+    },
+    {
+      "path": "crystals_wild/qualia_crystal_fire.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        4,
+        5,
+        28,
+        31
+      ],
+      "note": "Fire type colour."
+    },
+    {
+      "path": "crystals_wild/qualia_crystal_earth.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        4,
+        5,
+        28,
+        31
+      ],
+      "note": "Earth type colour (gold/amber, per TypeData/earth.tres)."
+    },
+    {
+      "path": "crystals_wild/qualia_crystal_generic.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": null,
+      "animation_group": null,
+      "content_bbox": [
+        4,
+        5,
+        28,
+        31
+      ],
+      "note": "Clear generic Qualia crystal (battles award 'generic qualia crystals')."
+    },
+    {
+      "path": "crystals_wild/wild_spark_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_1",
+      "animation_group": "wild_spark",
+      "content_bbox": [
+        3,
+        0,
+        29,
+        32
+      ],
+      "note": "Overworld wild-encounter spark (small), 32x32 like sparkle_small_anim.png frames."
+    },
+    {
+      "path": "crystals_wild/wild_spark_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_2",
+      "animation_group": "wild_spark",
+      "content_bbox": [
+        4,
+        2,
+        30,
+        30
+      ],
+      "note": "Overworld wild-encounter spark (small), 32x32 like sparkle_small_anim.png frames."
+    },
+    {
+      "path": "crystals_wild/wild_spark_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_3",
+      "animation_group": "wild_spark",
+      "content_bbox": [
+        3,
+        3,
+        27,
+        31
+      ],
+      "note": "Overworld wild-encounter spark (small), 32x32 like sparkle_small_anim.png frames."
+    },
+    {
+      "path": "crystals_wild/wild_spark_rare_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_1",
+      "animation_group": "wild_spark_rare",
+      "content_bbox": [
+        3,
+        0,
+        29,
+        32
+      ],
+      "note": "Rare wild spark (red/pink, matches sparkle_rare_anim.png palette)."
+    },
+    {
+      "path": "crystals_wild/wild_spark_rare_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_2",
+      "animation_group": "wild_spark_rare",
+      "content_bbox": [
+        4,
+        2,
+        30,
+        30
+      ],
+      "note": "Rare wild spark (red/pink, matches sparkle_rare_anim.png palette)."
+    },
+    {
+      "path": "crystals_wild/wild_spark_rare_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "category": "crystals_wild",
+      "state": "frame_3",
+      "animation_group": "wild_spark_rare",
+      "content_bbox": [
+        3,
+        3,
+        27,
+        31
+      ],
+      "note": "Rare wild spark (red/pink, matches sparkle_rare_anim.png palette)."
+    },
+    {
+      "path": "crystals_wild/wild_spark_large_1.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "crystals_wild",
+      "state": "frame_1",
+      "animation_group": "wild_spark_large",
+      "content_bbox": [
+        8,
+        2,
+        58,
+        62
+      ],
+      "note": "Large wild spark, 64x64 like spark_large_anim.png frames."
+    },
+    {
+      "path": "crystals_wild/wild_spark_large_2.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "crystals_wild",
+      "state": "frame_2",
+      "animation_group": "wild_spark_large",
+      "content_bbox": [
+        7,
+        5,
+        57,
+        59
+      ],
+      "note": "Large wild spark, 64x64 like spark_large_anim.png frames."
+    },
+    {
+      "path": "crystals_wild/wild_spark_large_3.png",
+      "size": [
+        64,
+        64
+      ],
+      "category": "crystals_wild",
+      "state": "frame_3",
+      "animation_group": "wild_spark_large",
+      "content_bbox": [
+        8,
+        8,
+        52,
+        61
+      ],
+      "note": "Large wild spark, 64x64 like spark_large_anim.png frames."
+    }
+  ],
+  "counts_by_category": {
+    "signs": 13,
+    "chests_loot": 11,
+    "containers": 8,
+    "mechanisms_doors": 12,
+    "lights_shrines": 11,
+    "crystals_wild": 14
+  },
+  "total": 69
+}

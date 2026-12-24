@@ -1,0 +1,11 @@
+{
+ "png_files": 69,
+ "manifest_entries": 69,
+ "missing": [],
+ "problems": [],
+ "sizes": {
+  "32x32": 52,
+  "64x64": 8,
+  "32x64": 9
+ }
+}
