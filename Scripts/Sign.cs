@@ -9,6 +9,21 @@ public partial class Sign : StaticBody2D
 	[Export] public string textWest {get; set;} = "Nothing written here.";
 	[Export] public string textEast {get; set;} = "Nothing written here.";
 	
+	public AnimatedSprite2D sprite;
+	[Export] public SpriteFrames altSprite {get; set;}
+	
+	public override void _Ready()
+	{
+		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+		
+		if (altSprite != null)
+		{
+			sprite.SpriteFrames = altSprite;
+			
+			sprite.Play("default");
+		}
+	}
+	
 	public void Interact(Player player)
 	{
 		Vector2 d = player.GlobalPosition - GlobalPosition;

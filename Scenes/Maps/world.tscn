@@ -44,6 +44,10 @@
 [ext_resource type="Resource" uid="uid://cc7knhxdktcq2" path="res://Resources/Encounters/undine2-2.tres" id="37_lamkf"]
 [ext_resource type="Resource" uid="uid://stlgbr2iqx1a" path="res://Resources/Encounters/mere_lady1.tres" id="37_wvo6w"]
 [ext_resource type="Resource" uid="uid://du3xl5ebcf6ut" path="res://Resources/Encounters/wisp_banshee.tres" id="38_j4448"]
+[ext_resource type="SpriteFrames" uid="uid://d0y8j3067v3rv" path="res://Resources/Assets/Sprite Animations/merchant_animation.tres" id="45_bvthp"]
+[ext_resource type="Texture2D" uid="uid://d20bhei7rbaw3" path="res://Resources/Assets/Sprites/Objects/signs/sign_board_metal_notice.png" id="46_xqfp6"]
+[ext_resource type="Texture2D" uid="uid://brehj5h0qjn50" path="res://Resources/Assets/Sprites/Objects/chests_loot/chest_ornate_closed.png" id="47_xt8ww"]
+[ext_resource type="Texture2D" uid="uid://7e12ljptl4by" path="res://Resources/Assets/Sprites/Objects/chests_loot/chest_ornate_open.png" id="48_q7t4y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i7svh"]
 texture = ExtResource("5_i7svh")
@@ -263,6 +267,43 @@ speaker = "Woman"
 text = "Alright. Get ready."
 metadata/_custom_type_script = "uid://mlrtfv1dc86w"
 
+[sub_resource type="Resource" id="Resource_i7svh"]
+script = ExtResource("6_utdyw")
+id = "start"
+speaker = "NPC2"
+text = "This NPC should look like a merchant now."
+metadata/_custom_type_script = "uid://mlrtfv1dc86w"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ddryd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("46_xqfp6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xykhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47_xt8ww")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("48_q7t4y")
+}],
+"loop": 1,
+"name": &"opened",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ts14v"]
 size = Vector2(32, 32)
 
@@ -329,6 +370,14 @@ dialogs = Dictionary[String, Object]({
 })
 startDialogId = "start"
 
+[node name="NPC2" parent="YSort" unique_id=1612370295 instance=ExtResource("3_gjrm8")]
+position = Vector2(976, 496)
+dialogs = Dictionary[String, Object]({
+"start": SubResource("Resource_i7svh")
+})
+startDialogId = "start"
+altSprite = ExtResource("45_bvthp")
+
 [node name="InnSign" parent="YSort" unique_id=281475496 instance=ExtResource("17_vi3vx")]
 position = Vector2(432, 240)
 label = "Healers"
@@ -354,6 +403,13 @@ position = Vector2(912, 944)
 label = "Wild Sparks"
 textSouth = "Sparks appearing in the field are creatures that are beginning to manifest. By making contact with them you will begin a battle with wild creatures that will appear over time.[break]Summon your own familiars to fight with them and protect yourself. If you don't have any active familiars, enemies can attack you directly.[break]If you defeat them, you will be able to accumulate experience for yourself and the familiars you used in battle and collect qualia crystals dropped by the familiars you defeated."
 
+[node name="MetalSign" parent="YSort" unique_id=1602140040 instance=ExtResource("17_vi3vx")]
+y_sort_enabled = true
+position = Vector2(1008, 496)
+label = "Metal Sign"
+textSouth = "This should be a metal sign.<break>And the chest next to it should be ornate."
+altSprite = SubResource("SpriteFrames_ddryd")
+
 [node name="Chest" parent="YSort" unique_id=1187087599 instance=ExtResource("13_pnsqa")]
 position = Vector2(336, 880)
 id = "test_g_crystals"
@@ -376,6 +432,11 @@ loot = Dictionary[String, int]({
 "q_crystal:gnome": 3,
 "q_crystal:undine": 3
 })
+
+[node name="OrnateChest" parent="YSort" unique_id=1054372883 instance=ExtResource("13_pnsqa")]
+y_sort_enabled = true
+position = Vector2(1072, 496)
+altSprite = SubResource("SpriteFrames_xykhp")
 
 [node name="Chest4" parent="YSort" unique_id=512784631 instance=ExtResource("13_pnsqa")]
 position = Vector2(528, 880)

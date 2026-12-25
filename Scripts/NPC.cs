@@ -17,7 +17,8 @@ public partial class NPC : CharacterBody2D
 	[Export] public RStoryEvent dialogEvent {get; set;}
 	
 	[Export] public PackedScene battleScene {get; set;}
-
+	
+	[Export] public SpriteFrames altSprite {get; set;}
 	public AnimatedSprite2D sprite;
 	[Export] public bool mirrored = false;
 	
@@ -55,6 +56,11 @@ public partial class NPC : CharacterBody2D
 		if (!show)
 		{
 			ProcessMode = ProcessModeEnum.Disabled;
+		}
+		
+		if (altSprite != null)
+		{
+			sprite.SpriteFrames = altSprite;
 		}
 		
 		PlayDirectional(animState, facing);

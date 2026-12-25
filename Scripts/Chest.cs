@@ -11,12 +11,18 @@ public partial class Chest : StaticBody2D
 	public bool opened;
 	
 	public AnimatedSprite2D sprite;
+	[Export] public SpriteFrames altSprite {get; set;}
 	
 	public override void _Ready()
 	{
 		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		
 		GameSession session = GetNode<GameSession>("/root/GameSession");
+		
+		if (altSprite != null)
+		{
+			sprite.SpriteFrames = altSprite;
+		}
 		
 		opened = startOpened || session.IsChestOpened(id);
 		sprite.Play(opened ? "opened" : "closed");
