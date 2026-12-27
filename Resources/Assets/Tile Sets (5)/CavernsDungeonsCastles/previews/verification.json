@@ -1,0 +1,246 @@
+{
+ "cavern_mine.png": {
+  "size": [
+   512,
+   384
+  ],
+  "multiple_of_32": true,
+  "semi_transparent_pixels": 0
+ },
+ "dungeon_castle.png": {
+  "size": [
+   512,
+   448
+  ],
+  "multiple_of_32": true,
+  "semi_transparent_pixels": 0
+ },
+ "outdoor_entrances.png": {
+  "size": [
+   512,
+   416
+  ],
+  "multiple_of_32": true,
+  "semi_transparent_pixels": 0
+ },
+ "opaque_full_tile_checks": {
+  "cavern_mine.png:rock_floors": {
+   "checked": 3,
+   "not_fully_opaque": []
+  },
+  "cavern_mine.png:slate_floors": {
+   "checked": 3,
+   "not_fully_opaque": []
+  },
+  "cavern_mine.png:pool_frames": {
+   "checked": 3,
+   "not_fully_opaque": []
+  },
+  "cavern_mine.png:chasm": {
+   "checked": 1,
+   "not_fully_opaque": []
+  },
+  "cavern_mine.png:wall_faces": {
+   "checked": 11,
+   "not_fully_opaque": []
+  },
+  "cavern_mine.png:wall_caps": {
+   "checked": 15,
+   "not_fully_opaque": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  },
+  "cavern_mine.png:transitions": {
+   "checked": 45,
+   "not_fully_opaque": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     14,
+     3
+    ]
+   ]
+  },
+  "dungeon_castle.png:floors": {
+   "checked": 6,
+   "not_fully_opaque": []
+  },
+  "dungeon_castle.png:dungeon_walls": {
+   "checked": 6,
+   "not_fully_opaque": []
+  },
+  "dungeon_castle.png:dungeon_caps": {
+   "checked": 15,
+   "not_fully_opaque": [
+    [
+     14,
+     3
+    ],
+    [
+     15,
+     3
+    ]
+   ]
+  },
+  "dungeon_castle.png:castle_walls": {
+   "checked": 3,
+   "not_fully_opaque": []
+  },
+  "dungeon_castle.png:castle_caps": {
+   "checked": 15,
+   "not_fully_opaque": [
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ]
+  }
+ },
+ "seam_3x3_checks": {
+  "cavern_mine:rock_plain": {
+   "seam_col_diff": 8.75,
+   "avg_interior_col_diff": 8.05,
+   "seam_row_diff": 4.75,
+   "avg_interior_row_diff": 8.57,
+   "seam_free": true
+  },
+  "cavern_mine:rock_pebbles": {
+   "seam_col_diff": 6.56,
+   "avg_interior_col_diff": 8.63,
+   "seam_row_diff": 11.69,
+   "avg_interior_row_diff": 9.38,
+   "seam_free": true
+  },
+  "cavern_mine:rock_cracks": {
+   "seam_col_diff": 9.96,
+   "avg_interior_col_diff": 9.01,
+   "seam_row_diff": 12.15,
+   "avg_interior_row_diff": 9.55,
+   "seam_free": true
+  },
+  "cavern_mine:slate_0": {
+   "seam_col_diff": 5.98,
+   "avg_interior_col_diff": 5.16,
+   "seam_row_diff": 5.79,
+   "avg_interior_row_diff": 5.67,
+   "seam_free": true
+  },
+  "cavern_mine:slate_1": {
+   "seam_col_diff": 2.73,
+   "avg_interior_col_diff": 5.59,
+   "seam_row_diff": 6.94,
+   "avg_interior_row_diff": 5.84,
+   "seam_free": true
+  },
+  "cavern_mine:slate_2": {
+   "seam_col_diff": 5.5,
+   "avg_interior_col_diff": 5.48,
+   "seam_row_diff": 5.17,
+   "avg_interior_row_diff": 6.22,
+   "seam_free": true
+  },
+  "cavern_mine:pool_0": {
+   "seam_col_diff": 1.83,
+   "avg_interior_col_diff": 5.34,
+   "seam_row_diff": 1.83,
+   "avg_interior_row_diff": 8.66,
+   "seam_free": true
+  },
+  "cavern_mine:pool_1": {
+   "seam_col_diff": 4.17,
+   "avg_interior_col_diff": 5.38,
+   "seam_row_diff": 1.83,
+   "avg_interior_row_diff": 8.84,
+   "seam_free": true
+  },
+  "cavern_mine:pool_2": {
+   "seam_col_diff": 2.75,
+   "avg_interior_col_diff": 5.49,
+   "seam_row_diff": 1.83,
+   "avg_interior_row_diff": 8.84,
+   "seam_free": true
+  },
+  "cavern_mine:chasm": {
+   "seam_col_diff": 3.53,
+   "avg_interior_col_diff": 4.19,
+   "seam_row_diff": 2.6,
+   "avg_interior_row_diff": 4.38,
+   "seam_free": true
+  },
+  "dungeon_castle:dungeon_flag_0": {
+   "seam_col_diff": 3.12,
+   "avg_interior_col_diff": 8.96,
+   "seam_row_diff": 3.12,
+   "avg_interior_row_diff": 12.04,
+   "seam_free": true
+  },
+  "dungeon_castle:dungeon_flag_1": {
+   "seam_col_diff": 21.46,
+   "avg_interior_col_diff": 10.73,
+   "seam_row_diff": 3.08,
+   "avg_interior_row_diff": 14.01,
+   "seam_free": false
+  },
+  "dungeon_castle:dungeon_flag_2": {
+   "seam_col_diff": 4.46,
+   "avg_interior_col_diff": 10.86,
+   "seam_row_diff": 6.21,
+   "avg_interior_row_diff": 13.05,
+   "seam_free": true
+  },
+  "dungeon_castle:marble": {
+   "seam_col_diff": 72.79,
+   "avg_interior_col_diff": 11.43,
+   "seam_row_diff": 72.79,
+   "avg_interior_row_diff": 11.47,
+   "seam_free": false
+  },
+  "dungeon_castle:marble_checker": {
+   "seam_col_diff": 0.0,
+   "avg_interior_col_diff": 8.61,
+   "seam_row_diff": 0.0,
+   "avg_interior_row_diff": 9.43,
+   "seam_free": true
+  },
+  "dungeon_castle:marble_inlay": {
+   "seam_col_diff": 72.79,
+   "avg_interior_col_diff": 23.23,
+   "seam_row_diff": 72.79,
+   "avg_interior_row_diff": 23.28,
+   "seam_free": false
+  }
+ },
+ "grass_match": {
+  "cliff_top_L_rows0_12_equal_town_grass": true,
+  "cliff_top_M_rows0_12_equal_town_grass": true
+ }
+}
