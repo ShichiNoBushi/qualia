@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://lu8efndp1odm" path="res://Scenes/Characters/player.tscn" id="2_pnsqa"]
 [ext_resource type="PackedScene" uid="uid://by86ymrructfl" path="res://Scenes/Characters/npc.tscn" id="3_gjrm8"]
 [ext_resource type="Texture2D" uid="uid://ckkom365t87ag" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_buildings.png" id="4_bvthp"]
-[ext_resource type="TileSet" uid="uid://dnuwepnvtc5c7" path="res://Resources/Assets/Tile Sets (5)/FantasyIndoors/fantasy_outdoors.tres" id="4_i7svh"]
+[ext_resource type="TileSet" uid="uid://dnuwepnvtc5c7" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/fantasy_outdoors.tres" id="4_i7svh"]
 [ext_resource type="Resource" uid="uid://cyp4vnvhjl3hk" path="res://Resources/Encounters/vs_rand_proj.tres" id="4_qe4dn"]
 [ext_resource type="Texture2D" uid="uid://c2gjrfehid4bp" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_props.png" id="5_i7svh"]
 [ext_resource type="Script" uid="uid://h3nu4rdppjc5" path="res://Scripts/RDialogChoice.cs" id="6_s0v22"]
