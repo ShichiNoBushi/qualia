@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="REncounterData" format=3 uid="uid://b1xk6bjjxsiic"]
+
+[ext_resource type="Script" uid="uid://dki63xii04tcd" path="res://Scripts/RFamiliarSpawn.cs" id="1_fgaiq"]
+[ext_resource type="Resource" uid="uid://b0nt5w110i7xv" path="res://Resources/FamiliarData/delvekin.tres" id="2_og43o"]
+[ext_resource type="Script" uid="uid://ctnjg4mtw7rfj" path="res://Scripts/REncounterData.cs" id="2_pf22b"]
+
+[sub_resource type="Resource" id="Resource_og43o"]
+script = ExtResource("1_fgaiq")
+familiar = ExtResource("2_og43o")
+minLevel = 7
+maxLevel = 9
+metadata/_custom_type_script = "uid://dki63xii04tcd"
+
+[sub_resource type="Resource" id="Resource_xntpj"]
+script = ExtResource("1_fgaiq")
+familiar = ExtResource("2_og43o")
+minLevel = 7
+maxLevel = 9
+metadata/_custom_type_script = "uid://dki63xii04tcd"
+
+[resource]
+script = ExtResource("2_pf22b")
+id = "delvekin2"
+name = "Delvekin x2"
+familiarList = Array[ExtResource("1_fgaiq")]([SubResource("Resource_og43o"), SubResource("Resource_xntpj")])
+metadata/_custom_type_script = "uid://ctnjg4mtw7rfj"

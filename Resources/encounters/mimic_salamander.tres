@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="REncounterData" format=3 uid="uid://bp6isqh8vebne"]
+
+[ext_resource type="Script" uid="uid://dki63xii04tcd" path="res://Scripts/RFamiliarSpawn.cs" id="1_3pbcq"]
+[ext_resource type="Resource" uid="uid://dg8cav5c227pj" path="res://Resources/FamiliarData/mimic.tres" id="2_76mem"]
+[ext_resource type="Script" uid="uid://ctnjg4mtw7rfj" path="res://Scripts/REncounterData.cs" id="2_a3ljx"]
+[ext_resource type="Resource" uid="uid://dd0ycosprdajc" path="res://Resources/FamiliarData/salamander.tres" id="3_aao3w"]
+
+[sub_resource type="Resource" id="Resource_76mem"]
+script = ExtResource("1_3pbcq")
+familiar = ExtResource("2_76mem")
+minLevel = 7
+maxLevel = 9
+metadata/_custom_type_script = "uid://dki63xii04tcd"
+
+[sub_resource type="Resource" id="Resource_aao3w"]
+script = ExtResource("1_3pbcq")
+familiar = ExtResource("3_aao3w")
+minLevel = 7
+maxLevel = 9
+metadata/_custom_type_script = "uid://dki63xii04tcd"
+
+[resource]
+script = ExtResource("2_a3ljx")
+id = "mimic_salamander"
+name = "Mimic x1 Salamander x1"
+familiarList = Array[ExtResource("1_3pbcq")]([SubResource("Resource_76mem"), SubResource("Resource_aao3w")])
+metadata/_custom_type_script = "uid://ctnjg4mtw7rfj"
