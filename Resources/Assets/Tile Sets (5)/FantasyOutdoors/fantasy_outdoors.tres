@@ -1,15 +1,15 @@
 [gd_resource type="TileSet" format=3 uid="uid://dnuwepnvtc5c7"]
 
-[ext_resource type="Texture2D" uid="uid://c2gjrfehid4bp" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_props.png" id="1_1nini"]
-[ext_resource type="Texture2D" uid="uid://dr0n8bx120yxm" path="res://Resources/Assets/Tile Sets (5)/CavernsDungeonsCastles/outdoor_entrances.png" id="1_umnin"]
-[ext_resource type="Texture2D" uid="uid://ckkom365t87ag" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_buildings.png" id="2_eabwu"]
-[ext_resource type="Texture2D" uid="uid://dyid0dcqhf5n5" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_grass_fields.png" id="3_umnin"]
-[ext_resource type="Texture2D" uid="uid://dc174oqnib4yw" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_forest.png" id="4_m84ea"]
-[ext_resource type="Texture2D" uid="uid://c0ojarbo0mav1" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_waterways.png" id="5_6ne2b"]
-[ext_resource type="Texture2D" uid="uid://bajh27dwmpjlk" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_terrain.png" id="6_eabwu"]
+[ext_resource type="Texture2D" uid="uid://dr0n8bx120yxm" path="res://Resources/Assets/Tile Sets (5)/CavernsDungeonsCastles/outdoor_entrances.png" id="1_pmhg6"]
+[ext_resource type="Texture2D" uid="uid://c2gjrfehid4bp" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_props.png" id="2_sktxj"]
+[ext_resource type="Texture2D" uid="uid://ckkom365t87ag" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_buildings.png" id="3_51ixm"]
+[ext_resource type="Texture2D" uid="uid://dyid0dcqhf5n5" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_grass_fields.png" id="4_4dlb7"]
+[ext_resource type="Texture2D" uid="uid://dc174oqnib4yw" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_forest.png" id="5_ts3lm"]
+[ext_resource type="Texture2D" uid="uid://c0ojarbo0mav1" path="res://Resources/Assets/Tile Sets (5)/FantasyOutdoors/outdoor_waterways.png" id="6_muhcc"]
+[ext_resource type="Texture2D" uid="uid://bajh27dwmpjlk" path="res://Resources/Assets/Tile Sets (5)/FantasyTown/town_terrain.png" id="7_1t4yu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m84ea"]
-texture = ExtResource("1_umnin")
+texture = ExtResource("1_pmhg6")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, 16, 16, 16, 16, 0, -12, 0)
@@ -220,7 +220,7 @@ texture_region_size = Vector2i(32, 32)
 11:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, 0, 10, 0, 10, 12, -10, 12)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4bkt"]
-texture = ExtResource("1_1nini")
+texture = ExtResource("2_sktxj")
 texture_region_size = Vector2i(32, 32)
 4:2/0 = 0
 4:2/0/y_sort_origin = 15
@@ -400,7 +400,7 @@ texture_region_size = Vector2i(32, 32)
 15:6/0/y_sort_origin = 8
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bvthp"]
-texture = ExtResource("2_eabwu")
+texture = ExtResource("3_51ixm")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/y_sort_origin = 15
@@ -712,7 +712,9 @@ texture_region_size = Vector2i(32, 32)
 14:6/0 = 0
 15:6/0 = 0
 15:7/0 = 0
+15:7/0/y_sort_origin = 15
 14:7/0 = 0
+14:7/0/y_sort_origin = 15
 13:7/0 = 0
 13:7/0/y_sort_origin = 8
 12:7/0 = 0
@@ -746,7 +748,7 @@ texture_region_size = Vector2i(32, 32)
 9:9/0/y_sort_origin = 15
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xfmjk"]
-texture = ExtResource("3_umnin")
+texture = ExtResource("4_4dlb7")
 texture_region_size = Vector2i(32, 32)
 0:1/0 = 0
 1:1/0 = 0
@@ -911,7 +913,7 @@ texture_region_size = Vector2i(32, 32)
 15:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -4, 6, -4, 6, 12, -6, 12)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y10m0"]
-texture = ExtResource("4_m84ea")
+texture = ExtResource("5_ts3lm")
 texture_region_size = Vector2i(32, 32)
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
@@ -1094,7 +1096,7 @@ texture_region_size = Vector2i(32, 32)
 12:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 6, -16, 6)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l88yt"]
-texture = ExtResource("5_6ne2b")
+texture = ExtResource("6_muhcc")
 texture_region_size = Vector2i(32, 32)
 0:0/next_alternative_id = 2
 0:0/0 = 0
@@ -1579,7 +1581,7 @@ texture_region_size = Vector2i(32, 32)
 14:10/1 = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_umnin"]
-texture = ExtResource("6_eabwu")
+texture = ExtResource("7_1t4yu")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
