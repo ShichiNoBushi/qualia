@@ -50,7 +50,7 @@ public partial class EncounterZone : Area2D
 				continue;
 			}
 			
-			point = ToGlobal(local);
+			point = poly.ToGlobal(local);
 			
 			return true;
 		}
